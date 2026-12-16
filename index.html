@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101114"><meta name="description" content="COURT ELITE: plataforma de baloncesto para jugadores, equipos y entrenadores.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>COURT ELITE 7.1 | Basketball</title>
+<style>
+:root{--bg:#0c0d10;--panel:#15171c;--panel2:#1d2027;--line:#2b2f38;--text:#f5f6f8;--muted:#9ba2ad;--accent:#ff7628;--accent2:#ff9a52;--green:#50d890;--red:#ff5f68;--blue:#65a8ff;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#332014 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}a{color:inherit}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}.sidebar{background:#101216;border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#c94b12);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 25px #ff762833}.brand strong{font-size:18px;letter-spacing:1.3px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
+.nav{display:grid;gap:6px}.nav button{background:transparent;color:#aeb4be;text-align:left;padding:12px 14px;border-radius:12px;display:flex;align-items:center;gap:12px}.nav button:hover,.nav button.active{background:#292017;color:#ff985e}.nav .ico{width:22px;text-align:center;font-size:17px}.sidefoot{margin-top:auto;color:var(--muted);font-size:12px;padding:10px}
+main{padding:28px clamp(16px,3vw,42px) 60px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.eyebrow{color:var(--accent2);font-weight:700;font-size:11px;letter-spacing:2px;text-transform:uppercase}h1{font-size:clamp(25px,3vw,36px);margin:4px 0 0;line-height:1.15}.topright{display:flex;gap:10px;align-items:center}.avatar{width:42px;height:42px;border-radius:50%;background:#33271f;border:1px solid #714126;display:grid;place-items:center;font-weight:800;color:#ff9a52}
+.page{display:none}.page.active{display:block}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0}.card{background:linear-gradient(145deg,#191c22,#13151a);border:1px solid var(--line);border-radius:var(--radius);padding:19px;min-width:0}.statlabel{color:var(--muted);font-size:12px}.statvalue{font-size:29px;font-weight:800;margin:7px 0 2px;letter-spacing:-1px}.statnote{font-size:11px;color:var(--muted)}.staticon{float:right;font-size:21px}
+.cols{grid-template-columns:1.25fr .75fr}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.card h2,.sectiontitle{font-size:17px;margin:0}.muted{color:var(--muted)}.small{font-size:12px}.btn{background:var(--accent);color:#1a100a;font-weight:800;padding:10px 15px;border-radius:11px}.btn:hover{background:var(--accent2)}.btn.secondary{background:#282c34;color:#f2f3f5;border:1px solid #3a3f49}.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}.btn.danger{background:#482126;color:#ff9aa0}.btn.sm{padding:7px 10px;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.field{display:grid;gap:6px;margin-bottom:12px}.field label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;background:#0e1014;color:var(--text);border:1px solid #343944;border-radius:10px;padding:11px 12px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent)}textarea{min-height:85px;resize:vertical}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.formgrid .field{margin:0}.formactions{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.list{display:grid;gap:9px}.item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;background:#101216;border:1px solid #282d35;border-radius:12px}.item strong{display:block}.pill{font-size:10px;color:#ffad7c;background:#3b261b;padding:4px 8px;border-radius:99px}.bar{height:8px;border-radius:9px;background:#2a2e36;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#ffb16c);border-radius:9px}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed #343944;border-radius:13px}
+canvas{width:100%;height:220px;display:block}.courtwrap{background:#11151b;border-radius:14px;padding:10px;border:1px solid var(--line)}#court{width:100%;height:auto;touch-action:manipulation;cursor:crosshair}.courtlegend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:8px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.timer{font-size:54px;font-weight:850;letter-spacing:2px;text-align:center;padding:20px 0}.scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:12px}.team-score{text-align:center;padding:20px;background:#101216;border-radius:14px}.team-score strong{font-size:14px;color:var(--muted)}.team-score b{display:block;font-size:55px;line-height:1.4}.score-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #292e37}th{color:var(--muted);font-weight:600}
+.toast{position:fixed;bottom:22px;right:22px;background:#252a32;border:1px solid #4a515d;padding:12px 16px;border-radius:12px;box-shadow:0 12px 40px #0008;display:none;z-index:20}.toast.show{display:block}
+.mobilebar{display:none}.tag{font-size:11px;color:var(--green)}.progressrow{display:flex;justify-content:space-between;font-size:12px;margin:10px 0 6px}
+@media(max-width:950px){.app{grid-template-columns:1fr}.sidebar{height:auto;position:sticky;z-index:10;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 4px}.nav{display:flex;overflow:auto;gap:4px}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.nav .ico{display:none}.sidefoot{display:none}main{padding-top:20px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.top{align-items:flex-start}.topright .btn{font-size:11px;padding:8px}.cols,.two,.three{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.stats{gap:9px}.card{padding:15px}.statvalue{font-size:25px}.nav button{font-size:11px}.timer{font-size:43px}}
+
+/* COURT ELITE 2.0 */
+.splash{position:fixed;inset:0;z-index:1000;background:radial-gradient(circle at 50% 42%,#442514 0,#17130f 32%,#090a0d 75%);display:grid;place-items:center;transition:opacity .55s ease,visibility .55s ease}
+.splash.hide{opacity:0;visibility:hidden}.splash-inner{text-align:center;padding:28px}.splash-ball{width:92px;height:92px;margin:0 auto 22px;border-radius:28px;background:linear-gradient(145deg,#ff9b54,#e65b19);display:grid;place-items:center;font-size:48px;box-shadow:0 0 0 12px #ff762814,0 18px 70px #ff762855;animation:ballPulse 1.5s infinite}
+@keyframes ballPulse{50%{transform:translateY(-7px) scale(1.04);box-shadow:0 0 0 19px #ff762808,0 22px 80px #ff762866}}
+.splash h1{letter-spacing:4px;font-size:30px}.splash p{color:#aeb4be;letter-spacing:3px;font-size:10px}.loader{height:4px;width:180px;background:#343039;border-radius:9px;margin:25px auto 0;overflow:hidden}.loader span{display:block;height:100%;width:40%;background:var(--accent);border-radius:9px;animation:load 1.2s ease-in-out infinite}@keyframes load{from{transform:translateX(-110%)}to{transform:translateX(360%)}}
+.welcome{position:fixed;inset:0;z-index:900;background:#050608d9;backdrop-filter:blur(12px);display:none;place-items:center;padding:18px}.welcome.show{display:grid}.welcome-card{width:min(560px,100%);background:linear-gradient(145deg,#1b1e25,#111318);border:1px solid #3a3f49;border-radius:26px;padding:clamp(22px,5vw,38px);box-shadow:0 30px 100px #000b}.welcome-mark{font-size:34px}.welcome-card h2{font-size:30px;line-height:1.1;margin:10px 0}.welcome-card p{color:var(--muted)}.welcome-steps{display:flex;gap:6px;margin:20px 0}.welcome-steps i{height:4px;flex:1;background:#343944;border-radius:9px}.welcome-steps i:first-child{background:var(--accent)}
+.navlabel{color:#666e7a;font-size:9px;font-weight:800;letter-spacing:1.8px;padding:9px 13px 2px;text-transform:uppercase}
+.sidebar{gap:15px}.nav{gap:4px}.nav button{font-size:13px}.nav button.active{box-shadow:inset 3px 0 var(--accent)}
+.sectionintro{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:4px 0 18px}.sectionintro p{color:var(--muted);margin:4px 0 0;font-size:13px}
+.featurebanner{position:relative;overflow:hidden}.featurebanner:after{content:'🏀';position:absolute;right:25px;bottom:-35px;font-size:120px;opacity:.10;transform:rotate(-18deg);pointer-events:none}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.cal-day{min-height:72px;border:1px solid #303640;background:#101216;border-radius:10px;padding:7px;font-size:11px}.cal-day strong{display:block}.cal-day.today{border-color:var(--accent);background:#302016}.cal-day small{display:block;color:#ffad7c;overflow-wrap:anywhere}
+.tactic-board{background:#151a20;border:1px solid #343944;border-radius:14px;overflow:hidden}.tactic-board svg{width:100%;display:block;touch-action:manipulation}.player-token{cursor:grab}.board-tools{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.badge-stat{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:10px;background:#242932;color:#cbd1da;font-size:11px}
+@media(max-width:950px){.navlabel{display:none}.sidebar{gap:10px}}
+
+
+/* COURT ELITE 3.0 — performance hub */
+.v3hero{background:linear-gradient(115deg,#302016,#17191e 70%);border:1px solid #65402b;border-radius:18px;padding:20px;position:relative;overflow:hidden}
+.v3hero:after{content:'🏀';position:absolute;right:18px;bottom:-35px;font-size:125px;opacity:.12;pointer-events:none}
+.v3kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.v3kpi{background:#101216;border:1px solid #2c313a;border-radius:13px;padding:13px}
+.v3kpi b{font-size:23px;display:block}.v3kpi span{font-size:11px;color:var(--muted)}
+.drillgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.drill{background:#101216;border:1px solid #303640;border-radius:13px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.drill .drilltop{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.drill .drillicon{font-size:25px}.drill h3{font-size:14px;margin:0}.drill p{font-size:12px;color:var(--muted);margin:0;flex:1}
+.watertrack{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin:16px 0}
+.waterdrop{border:1px solid #31516a;background:#142432;border-radius:10px;min-height:48px;color:#8ecbff;font-size:20px}
+.waterdrop.filled{background:#1d5279;border-color:#5aa9e7;color:#fff}
+.moodrow{display:flex;gap:8px;flex-wrap:wrap}.moodbtn{background:#101216;border:1px solid #343944;color:var(--text);border-radius:12px;padding:10px 13px}.moodbtn.selected{border-color:var(--accent);background:#382418}
+.achievement{display:flex;align-items:center;gap:12px;background:#101216;border:1px solid #303640;border-radius:13px;padding:12px}
+.achievement .medal{width:42px;height:42px;border-radius:13px;background:#34271c;display:grid;place-items:center;font-size:22px}
+.achievement.locked{opacity:.48;filter:grayscale(1)}
+@media(max-width:620px){.drillgrid{grid-template-columns:1fr}.v3kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.v3kpi{padding:10px}.v3kpi b{font-size:19px}.watertrack{gap:4px}.waterdrop{min-height:42px}}
+
+
+/* COURT ELITE 5.0 — refinement layer */
+:root{color-scheme:dark;scroll-behavior:smooth}
+button{transition:transform .16s ease,background .16s ease,border-color .16s ease}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.card{box-shadow:0 8px 28px #00000012;transition:border-color .2s ease,transform .2s ease}
+.card:hover{border-color:#454b56}
+.sidebar{z-index:30}
+.nav button{min-height:42px}
+.top{position:relative}
+.topright{flex-shrink:0}
+.status-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:11px;background:#101216}
+.status-chip i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+.status-chip.offline i{background:var(--red)}
+#quickActions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+#quickActions .btn{font-size:12px}
+.empty{line-height:1.6}
+@media(max-width:950px){
+ .sidebar{top:0}
+ .nav{scrollbar-width:thin;padding-bottom:2px}
+ .nav button{min-height:40px}
+}
+@media(max-width:620px){
+ main{padding-left:12px;padding-right:12px;padding-bottom:35px}
+ .top{gap:8px;margin-bottom:18px}
+ .topright{gap:6px}
+ .status-chip{display:none}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .v3kpis{gap:6px}
+ .v3kpi b{font-size:17px}
+ .calendar-grid{gap:3px}
+ .cal-day{min-height:58px;padding:5px;font-size:10px}
+ .btn{min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+/* COURT ELITE 5.0 */
+.career-card{display:flex;align-items:center;gap:18px;padding:20px;margin:16px 0;border:1px solid #75452b;border-radius:18px;background:radial-gradient(circle at 85% 20%,#58351f,#1a1c20 62%);min-height:170px;position:relative;overflow:hidden}
+.career-ovr{font-size:54px;font-weight:950;line-height:1;color:var(--accent)}
+.career-info{position:relative;z-index:1}.career-info h2{font-size:25px;margin:0 0 4px}.career-number{font-size:34px;font-weight:900;margin:7px 0}
+.career-ball{font-size:72px;margin-left:auto;opacity:.85}
+.career-kpi{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface2)}.career-kpi b{display:block;font-size:22px}.career-kpi span{font-size:10px;color:var(--muted);letter-spacing:1px}
+.map-placeholder{min-height:180px;margin-top:16px;border:1px dashed var(--line);border-radius:14px;display:grid;place-content:center;text-align:center;color:var(--muted);background:var(--surface2);line-height:1.8}
+.coach-tip{padding:13px;border:1px solid var(--line);border-radius:12px;margin-bottom:9px}.coach-tip strong{display:block;margin-bottom:5px}.feed-post{padding:14px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px}.feed-post p{margin:8px 0;white-space:pre-wrap}.feed-post small{color:var(--muted)}
+@media(max-width:640px){.career-card{gap:10px;padding:14px}.career-ball{font-size:48px}.career-ovr{font-size:42px}.career-info h2{font-size:19px}}
+
+
+/* COURT ELITE 5.1 · mobile-first repair + arcade */
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{overflow-x:hidden;padding-bottom:0}
+.app{min-width:0}
+main,.page,.card,.grid,.item{min-width:0}
+img,canvas,svg{max-width:100%}
+button,input,select,textarea{max-width:100%;min-width:0}
+@media(max-width:950px){
+ .app{display:block;min-height:100dvh}
+ .sidebar{position:relative;top:auto;height:auto;padding:12px 14px 10px;gap:8px;border-bottom:1px solid #333}
+ .sidebar .brand{justify-content:center;padding:3px 0 8px}
+ .sidebar .nav{display:none!important}
+ .sidebar .sidefoot{display:none!important}
+ main{padding:15px 13px calc(92px + env(safe-area-inset-bottom));width:100%;max-width:100%;margin:0}
+ .top{margin-bottom:16px;align-items:center;flex-wrap:wrap;gap:10px}
+ .top h1{font-size:clamp(22px,6vw,29px)}
+ .topright{margin-left:auto}
+ .mobile-dock{position:fixed;z-index:100;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));height:66px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:6px;background:#171a20f2;border:1px solid #3a3f49;border-radius:19px;box-shadow:0 10px 35px #000b;backdrop-filter:blur(16px)}
+ .mobile-dock button{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#9ba2ad;background:transparent;border-radius:12px;padding:4px 2px}
+ .mobile-dock button span{font-size:20px;line-height:1.2}
+ .mobile-dock button small{font-size:9px;line-height:1.2}
+ .mobile-dock button.active{color:#ffad7c;background:#392519}
+ .sectionintro{align-items:flex-start;flex-wrap:wrap}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats .card{padding:13px}
+ .card{padding:14px;border-radius:15px}
+ .featurebanner{padding:16px}
+ .actions .btn{flex:1 1 auto}
+ .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .item{align-items:flex-start;flex-wrap:wrap}
+ .item>div{min-width:0;overflow-wrap:anywhere}
+ .calendar-grid{gap:3px}
+ .cal-day{min-height:57px;padding:4px;font-size:10px}
+ table{min-width:480px}
+ .card:has(table){overflow-x:auto}
+}
+@media(max-width:560px){
+ main{padding-left:10px;padding-right:10px}
+ .topright .btn{font-size:10px;padding:8px}
+ .avatar{width:36px;height:36px}
+ .stats{gap:8px}
+ .statvalue{font-size:23px}
+ .formgrid{grid-template-columns:1fr}
+ .v3kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .v3kpi{padding:8px}
+ .v3kpi b{font-size:17px}
+ .watertrack{gap:4px}
+ .waterdrop{min-height:39px;font-size:16px}
+ .sectionintro .badge-stat{font-size:9px}
+ .calendar-grid{gap:2px}
+ .cal-day{min-height:49px;padding:3px;font-size:9px}
+ .arcade-hud{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .arcade-hud>div{padding:8px 4px}
+ .arcade-hud b{font-size:19px}
+ .arcade-controls{grid-template-columns:1fr 1fr}
+ .arcade-shoot{grid-column:1/-1;min-height:54px;font-size:17px}
+ .arcade-instruction{font-size:12px}
+}
+@media(min-width:951px){.mobile-dock{display:none!important}}
+.arcade-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:start}
+.arcade-main{min-width:0}
+.arcade-hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.arcade-hud>div{padding:10px;background:#0e1014;border:1px solid #303640;border-radius:11px;min-width:0}
+.arcade-hud span{display:block;font-size:10px;letter-spacing:1px}
+.arcade-hud b{display:block;font-size:24px;line-height:1.35}
+.game-frame{position:relative;overflow:hidden;border:1px solid #3b414b;border-radius:15px;background:#1b2531}
+#arcadeCanvas{display:block;width:100%;height:auto;aspect-ratio:1.75;touch-action:pan-y}
+.game-overlay{position:absolute;inset:0;display:grid;place-items:center;padding:15px;background:#070a10a8;backdrop-filter:blur(3px);transition:opacity .2s}
+.game-overlay.hidden{opacity:0;pointer-events:none}
+.game-over-card{width:min(340px,100%);text-align:center;padding:22px;background:#171b22ed;border:1px solid #55505a;border-radius:18px;box-shadow:0 15px 50px #0009}
+.game-over-card h2{font-size:22px;margin:4px 0}
+.game-over-card p{font-size:13px;color:#bdc4ce}
+.game-big-icon{font-size:42px}
+.arcade-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin-top:15px}
+.aim-control{min-width:0}.aim-control label{display:flex;justify-content:space-between;gap:6px;font-size:10px;color:#aeb4be;letter-spacing:1px;margin-bottom:7px}.aim-control label b{color:#ffad7c}
+.aim-control input{padding:0;accent-color:#ff7628}
+.arcade-shoot{min-height:44px;white-space:nowrap}
+.arcade-mobile-hint{font-size:11px;color:var(--muted);margin-top:12px}
+.arcade-instruction{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.arcade-instruction b{color:var(--accent);font-size:17px}
+.arcade-tip{margin-top:16px;padding:13px;background:#332217;border:1px solid #704329;border-radius:12px}
+.arcade-tip p{font-size:12px;color:#d1b7a6;margin:6px 0 0}
+.arcade-bestline{margin:16px 0;color:#c5ccd5;font-size:13px}
+.arcade-bestline strong{color:#ffad7c}
+@media(max-width:950px){.arcade-layout{grid-template-columns:1fr}.arcade-side{display:grid;grid-template-columns:1fr 1fr;gap:8px}.arcade-side h2,.arcade-tip,.arcade-bestline,.arcade-side>.btn{grid-column:1/-1}}
+@media(max-width:560px){.arcade-side{display:block}.arcade-controls{gap:10px}.arcade-mobile-hint{line-height:1.5}}
+
+
+/* COURT ELITE 5.2 · App shell + arcade touch controls */
+@media(max-width:950px){
+ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+ .mobile-dock{left:8px;right:8px;bottom:calc(7px + env(safe-area-inset-bottom));height:70px;padding:6px 5px;border-radius:22px;grid-template-columns:repeat(5,minmax(0,1fr));background:rgba(20,23,29,.94);border:1px solid #424955;box-shadow:0 12px 38px #000c, inset 0 1px #ffffff0d}
+ .mobile-dock button{position:relative;gap:3px;border-radius:15px;color:#8f98a6;font-weight:650}
+ .mobile-dock button span{font-size:21px;line-height:1.1}
+ .mobile-dock button small{font-size:9px;letter-spacing:.2px}
+ .mobile-dock button.active{color:#ffb17c;background:linear-gradient(180deg,#4a2b1c,#2b1d17)}
+ .mobile-dock button.active:before{content:'';position:absolute;top:3px;width:18px;height:3px;border-radius:4px;background:var(--accent)}
+ .mobile-dock .dock-play{width:39px;height:35px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#ff9b54,#e65b19);color:#17100b;font-size:22px;box-shadow:0 5px 15px #ff762844}
+ .mobile-dock button[data-page="arcade"]{color:#ffb17c}
+ .more-nav-backdrop{position:fixed;inset:0;z-index:109;background:#0009;opacity:0;pointer-events:none;transition:opacity .22s}
+ .more-nav-sheet{position:fixed;z-index:110;left:0;right:0;bottom:0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));background:#171a20;border:1px solid #3a414c;border-radius:24px 24px 0 0;box-shadow:0 -18px 55px #0009;transform:translateY(110%);transition:transform .26s cubic-bezier(.2,.8,.2,1);max-height:78dvh;overflow:auto}
+ .more-nav-sheet.open{transform:translateY(0)}.more-nav-backdrop.open{opacity:1;pointer-events:auto}
+ .sheet-handle{width:38px;height:4px;border-radius:9px;background:#59616e;margin:0 auto 15px}
+ .sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.sheet-head b{display:block;font-size:16px}.sheet-head small{display:block;color:var(--muted);font-size:11px}.sheet-head button{width:34px;height:34px;border-radius:50%;background:#292e37;color:#fff}
+ .more-nav-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+ .more-nav-grid button{display:flex;flex-direction:column;align-items:flex-start;gap:7px;text-align:left;padding:13px 11px;min-height:78px;border-radius:14px;border:1px solid #303640;background:#101318;color:#e9edf2;font-size:11px;font-weight:650}
+ .more-nav-grid button span{font-size:21px}.more-nav-grid button:active{background:#392519;border-color:#8d542f}
+}
+.arcade-mode-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0 4px}.arcade-mode-row label{font-size:10px;color:var(--muted);letter-spacing:1px;font-weight:800}.arcade-mode-row select{width:auto;flex:1;min-width:150px;padding:8px 10px;font-size:12px}.arcade-mode-row button{min-height:36px}
+#arcadeCanvas{touch-action:none;user-select:none;-webkit-user-select:none}
+.game-frame.dragging{outline:2px solid #ff9b54;outline-offset:2px}
+@media(max-width:560px){.more-nav-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.more-nav-grid button{min-height:74px;padding:11px 9px}.arcade-mode-row select{min-width:130px}.arcade-mode-row{gap:7px}}
+
+
+
+/* COURT ELITE 5.2.1 — visual consistency pass */
+:root{--surface2:#1b1e25;--shadow:0 14px 38px rgba(0,0,0,.22)}
+body{min-height:100vh;background-color:var(--bg)}
+button{ -webkit-tap-highlight-color:transparent; }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.page{width:100%;animation:pageIn .22s ease both}
+@keyframes pageIn{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}
+.sectionintro{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:4px 0 18px}
+.sectionintro>div{min-width:0}.sectionintro p{max-width:720px;color:var(--muted);font-size:13px;margin:7px 0 0;line-height:1.6}
+.badge-stat{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:8px 11px;border:1px solid #69432e;border-radius:999px;background:#2a1d16;color:#ffc092;font-size:10px;font-weight:800;letter-spacing:.6px}
+.card{box-shadow:0 5px 18px #0002;overflow-wrap:anywhere}
+.card h2{line-height:1.3}.cardhead{flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;line-height:1.2;transition:transform .16s ease,background .16s ease,border-color .16s ease;box-shadow:0 3px 10px #0002}
+.btn:active{transform:translateY(1px) scale(.985)}.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+input,select,textarea{min-height:42px;line-height:1.35}input[type=range]{min-height:22px}input[type=checkbox],input[type=radio]{width:auto;min-height:0;accent-color:var(--accent)}
+.field{min-width:0}.field label{font-weight:650;letter-spacing:.15px}.formgrid{align-items:start}
+.item{min-width:0}.item .actions{justify-content:flex-end}
+.empty{background:#111419;border-color:#3b414c}
+.sectiontitle{font-size:clamp(20px,2.2vw,25px);font-weight:850;letter-spacing:-.4px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal-day{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#111419;padding:7px;min-height:74px}.cal-day.today{border-color:var(--accent);background:#2a1c15}.cal-day small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ffc092;margin-top:4px}
+.tactic-board,.courtwrap{width:100%;overflow:hidden}.tactic-board svg,.courtwrap svg{display:block;width:100%;height:auto}
+.drillgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.drill-card,.v3kpi,.coach-tip,.feed-post{min-width:0;background:#111419;border:1px solid var(--line);border-radius:13px;padding:13px}
+.v3kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.v3kpi b{display:block;font-size:22px}.v3kpi span{display:block;color:var(--muted);font-size:9px;letter-spacing:.7px}
+.watertrack{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin:15px 0}.waterdrop{min-width:0;min-height:48px;border-radius:10px;border:1px solid #35414a;background:#111820;color:#7e9eae}.waterdrop.active{background:#15394a;border-color:#2b9ac1;color:#83ddff}
+.moodrow{display:flex;gap:8px;flex-wrap:wrap}.moodbtn{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#111419;color:var(--text)}.moodbtn.active{border-color:var(--accent);background:#392519;color:#ffc092}
+.toast{position:fixed;z-index:150;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;max-width:calc(100vw - 30px);padding:11px 16px;border-radius:12px;background:#f2f4f7;color:#16191e;font-size:13px;font-weight:750;box-shadow:var(--shadow);transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+.splash,.welcome{z-index:200}.welcome-card{max-width:460px;width:calc(100% - 28px);margin:auto}
+.arcade-side{align-self:stretch}.arcade-side h2{margin-bottom:8px}.arcade-layout .card{min-width:0}
+@media(max-width:950px){
+ .mobile-dock{display:grid!important}
+ .sidebar{height:auto;min-height:0;position:relative;display:block;padding:10px 12px;background:rgba(16,18,22,.96)}
+ .sidebar .brand{justify-content:flex-start;padding:2px 4px 4px}
+ .sidebar .brand .logo{width:36px;height:36px;border-radius:11px;font-size:19px}
+ .sidebar .brand strong{font-size:15px}.sidebar .brand small{font-size:9px}
+ .sidebar .nav,.sidebar .sidefoot{display:none!important}
+ main{padding:15px 13px calc(105px + env(safe-area-inset-bottom))!important}
+ .sectionintro{align-items:flex-start}.sectionintro p{font-size:12px}
+ .drillgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .arcade-side{display:block}
+ .more-nav-sheet{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+}
+@media(max-width:620px){
+ .top{align-items:center}.top h1{font-size:23px}
+ .topright{margin-left:auto}.avatar{flex:0 0 auto}
+ .sectionintro{display:block}.sectionintro .badge-stat{margin-top:10px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .card{padding:13px}.cardhead{align-items:flex-start}
+ .cols,.two,.three{grid-template-columns:minmax(0,1fr)}
+ .drillgrid{grid-template-columns:minmax(0,1fr)}
+ .formgrid{grid-template-columns:minmax(0,1fr)}
+ .calendar-grid{gap:3px}.cal-day{min-height:55px;padding:4px;border-radius:8px}.cal-day small{font-size:8px}
+ .watertrack{gap:4px}.waterdrop{min-height:38px;padding:4px}
+ .actions{gap:7px}.actions .btn{flex:1 1 auto}
+ .arcade-hud{grid-template-columns:repeat(4,minmax(0,1fr))}.arcade-hud b{font-size:18px}
+ .arcade-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.arcade-shoot{grid-column:1/-1}
+ .more-nav-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .more-nav-grid button{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:370px){
+ main{padding-left:9px!important;padding-right:9px!important}
+ .mobile-dock{left:5px;right:5px;grid-template-columns:repeat(5,minmax(0,1fr));height:66px}
+ .mobile-dock button small{font-size:8px}
+ .mobile-dock button span{font-size:18px}
+ .statvalue{font-size:20px}.arcade-hud{gap:4px}.arcade-hud>div{padding:7px 3px}
+ .more-nav-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+
+
+/* COURT ELITE 5.3 — responsive navigation and unified component system */
+:root{--nav-width:268px;--focus-ring:0 0 0 3px #ff762844}
+html{scroll-padding-top:18px}
+body{min-width:320px;overflow-x:hidden;padding-bottom:0}
+.app{grid-template-columns:var(--nav-width) minmax(0,1fr);align-items:start;min-height:100vh}
+.sidebar{position:sticky;top:0;height:100dvh;min-height:100vh;padding:22px 14px 14px;gap:18px;overflow:hidden;background:linear-gradient(180deg,#111419 0%,#0d0f13 100%)}
+.sidebar .brand{flex:0 0 auto;padding:0 7px 15px;border-bottom:1px solid #2a2f38}
+.sidebar .nav{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;align-content:start;gap:4px;padding:2px 4px 12px;scrollbar-width:thin;scrollbar-color:#414854 transparent}
+.sidebar .nav::-webkit-scrollbar{width:5px}.sidebar .nav::-webkit-scrollbar-thumb{background:#414854;border-radius:9px}
+.sidebar .navlabel{padding:12px 10px 5px}
+.sidebar .nav button{width:100%;min-height:43px;padding:10px 12px;border:1px solid transparent;border-radius:11px;font-size:13px;font-weight:650;line-height:1.25;white-space:normal}
+.sidebar .nav button .ico{flex:0 0 22px;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#ffffff08;font-size:15px}
+.sidebar .nav button:hover{background:#20242b;color:#fff;border-color:#343a44}
+.sidebar .nav button.active{background:linear-gradient(100deg,#3a261b,#241a15);color:#ffb17c;border-color:#68432c;box-shadow:inset 3px 0 var(--accent)}
+.sidebar .sidefoot{flex:0 0 auto;border-top:1px solid #2a2f38;padding:12px 8px 2px;line-height:1.7}
+main{width:100%;max-width:1600px;min-width:0;padding:28px clamp(18px,3vw,46px) 56px}
+.top{min-width:0}.top>div:first-child{min-width:0}.top h1{overflow-wrap:anywhere}.topright{flex:0 0 auto}
+.page{min-width:0}.page.active{display:block}.page>.grid,.page>.card,.page>.arcade-layout{margin-top:16px}
+.card{min-width:0}.cardhead>*,.sectionintro>*,.item>*{min-width:0}
+.btn{max-width:100%;white-space:normal;text-align:center}
+.more-nav-sheet,.more-nav-backdrop{display:none!important}
+.mobile-dock{display:none}
+/* Tablet and phone: a dedicated bottom app dock replaces the long sidebar. */
+@media(max-width:1024px){
+ .app{display:block;min-height:100dvh}
+ .sidebar{position:relative;top:auto;width:100%;height:auto;min-height:0;display:block;padding:10px 16px 9px;overflow:visible;border:0;border-bottom:1px solid #303640;box-shadow:0 5px 22px #0003}
+ .sidebar .brand{justify-content:flex-start;padding:2px 3px 4px;border:0}
+ .sidebar .brand .logo{width:38px;height:38px;border-radius:12px;font-size:20px}
+ .sidebar .brand strong{font-size:15px}.sidebar .brand small{font-size:9px}
+ .sidebar .nav,.sidebar .sidefoot{display:none!important}
+ main{max-width:none;padding:17px 16px calc(112px + env(safe-area-inset-bottom))!important}
+ .mobile-dock{position:fixed!important;display:grid!important;z-index:180;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));height:72px;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:6px;background:rgba(18,21,27,.96);border:1px solid #414956;border-radius:20px;box-shadow:0 12px 38px #000c,inset 0 1px #ffffff12;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+ .mobile-dock button{position:relative;display:flex;min-width:0;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px;border:1px solid transparent;border-radius:14px;background:transparent;color:#a4adba;font-size:11px;font-weight:700;line-height:1.1}
+ .mobile-dock button>span{display:grid;place-items:center;min-height:23px;font-size:21px;line-height:1}
+ .mobile-dock button small{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;letter-spacing:.1px;line-height:1.2}
+ .mobile-dock button.active{color:#ffc092;background:linear-gradient(180deg,#43291b,#2a1d17);border-color:#68432c}
+ .mobile-dock button.active:before{content:'';position:absolute;top:3px;left:50%;transform:translateX(-50%);width:17px;height:3px;border-radius:9px;background:var(--accent)}
+ .mobile-dock button[data-page="arcade"]>span{width:38px;height:34px;border-radius:11px;background:linear-gradient(135deg,#ffad70,#e65b19);color:#20130b;box-shadow:0 4px 15px #ff762844}
+ .more-nav-backdrop{display:block!important;position:fixed;inset:0;z-index:190;background:#000a;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility .2s}
+ .more-nav-backdrop.open{opacity:1;visibility:visible;pointer-events:auto}
+ .more-nav-sheet{display:block!important;position:fixed;z-index:191;left:0;right:0;bottom:0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));background:#171a20;border:1px solid #3a414c;border-bottom:0;border-radius:24px 24px 0 0;box-shadow:0 -18px 55px #000b;transform:translateY(110%);visibility:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),visibility .25s;max-height:78dvh;overflow-y:auto;overscroll-behavior:contain}
+ .more-nav-sheet.open{transform:translateY(0);visibility:visible}
+ .sheet-handle{width:40px;height:4px;border-radius:9px;background:#59616e;margin:0 auto 15px}
+ .sheet-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.sheet-head b{display:block;font-size:16px}.sheet-head small{display:block;color:var(--muted);font-size:11px}.sheet-head button{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:#292e37;color:#fff}
+ .more-nav-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+ .more-nav-grid button{display:flex;min-width:0;min-height:78px;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;padding:12px;border:1px solid #303640;border-radius:14px;background:#101318;color:#e9edf2;text-align:left;font-size:11px;font-weight:700;overflow-wrap:anywhere}
+ .more-nav-grid button span{font-size:21px;line-height:1}
+ .more-nav-grid button:active,.more-nav-grid button:focus-visible{background:#392519;border-color:#a7653c}
+ .sectionintro{align-items:flex-start;flex-wrap:wrap}
+ .arcade-layout{grid-template-columns:minmax(0,1fr)}
+ .arcade-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .arcade-side h2,.arcade-tip,.arcade-bestline,.arcade-side>.btn{grid-column:1/-1}
+}
+@media(max-width:640px){
+ main{padding-left:12px!important;padding-right:12px!important}
+ .top{align-items:center;gap:9px;margin-bottom:17px}
+ .top h1{font-size:clamp(20px,5.8vw,26px)}.eyebrow{font-size:9px;letter-spacing:1.4px}
+ .topright{gap:6px}.topright .status-chip{font-size:10px}.topright .btn{font-size:10px;padding:7px 9px;min-height:34px}.avatar{width:34px;height:34px;font-size:12px}
+ .sectionintro{display:block;margin-bottom:14px}.sectionintro .badge-stat{display:inline-flex;margin-top:9px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .cols,.two,.three{grid-template-columns:minmax(0,1fr)}
+ .card{padding:13px;border-radius:15px}.cardhead{align-items:flex-start}
+ .formgrid{grid-template-columns:minmax(0,1fr)}
+ .drillgrid{grid-template-columns:minmax(0,1fr)}
+ .calendar-grid{gap:3px}.cal-day{min-height:52px;padding:4px}
+ .more-nav-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.more-nav-grid button{min-height:72px;padding:9px;font-size:10px}
+ .arcade-side{display:block}.arcade-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.arcade-shoot{grid-column:1/-1;min-height:50px}
+ .arcade-hud{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.arcade-hud>div{padding:8px 5px}.arcade-hud b{font-size:18px}
+ table{min-width:520px}.card:has(table){overflow-x:auto}
+}
+@media(max-width:380px){
+ main{padding-left:9px!important;padding-right:9px!important}
+ .mobile-dock{left:6px;right:6px;height:67px;gap:2px;padding:5px}
+ .mobile-dock button small{font-size:8px}.mobile-dock button>span{font-size:19px}
+ .more-nav-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats .card{padding:10px}.statvalue{font-size:21px}
+}
+@media(min-width:1025px){
+ .app{grid-template-columns:var(--nav-width) minmax(0,1fr)}
+ .sidebar{display:flex}
+ .more-nav-sheet,.more-nav-backdrop,.mobile-dock{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* COURT ELITE 5.3.1 — desktop menu, mobile layout and game overlay repair */
+.mobile-dock{display:none}
+.more-nav-backdrop{position:fixed;inset:0;z-index:109;background:rgba(0,0,0,.68);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility .22s ease}
+.more-nav-backdrop.open{opacity:1;visibility:visible;pointer-events:auto}
+.more-nav-sheet{position:fixed;z-index:110;left:50%;top:50%;bottom:auto;width:min(760px,calc(100vw - 40px));max-height:min(78vh,760px);overflow:auto;padding:20px;background:#171a20;border:1px solid #414955;border-radius:22px;box-shadow:0 24px 90px #000d;transform:translate(-50%,-46%) scale(.97);opacity:0;visibility:hidden;pointer-events:none;transition:transform .22s ease,opacity .22s ease,visibility .22s ease}
+.more-nav-sheet.open{transform:translate(-50%,-50%) scale(1);opacity:1;visibility:visible;pointer-events:auto}
+.sheet-handle{display:none}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:16px}
+.sheet-head b{display:block;font-size:18px;color:#f4f5f7}
+.sheet-head small{display:block;color:#9ba3af;font-size:12px;margin-top:4px}
+.sheet-head button{width:38px;height:38px;border:1px solid #3b424d;border-radius:12px;background:#252a33;color:#fff;font-size:18px;cursor:pointer}
+.more-nav-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.more-nav-grid button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;min-width:0;min-height:88px;padding:13px;border:1px solid #343b46;border-radius:14px;background:#101318;color:#e9edf2;text-align:left;font-size:12px;font-weight:650;line-height:1.35;cursor:pointer;white-space:normal}
+.more-nav-grid button span{font-size:22px;line-height:1}
+.more-nav-grid button:hover,.more-nav-grid button:focus-visible{border-color:#ff8a42;background:#2c211b;outline:none}
+.game-frame{min-height:0}
+.game-overlay{overflow-y:auto;overscroll-behavior:contain}
+.game-over-card{max-height:100%;overflow-y:auto}
+#arcadeCanvas{touch-action:none}
+#court3dCanvas{display:block;width:100%;height:auto;aspect-ratio:1.78;min-height:220px;touch-action:manipulation}
+@media(max-width:950px){
+ .mobile-dock{display:grid;position:fixed;z-index:100;left:8px;right:8px;bottom:calc(7px + env(safe-area-inset-bottom));height:70px;padding:6px 5px;border-radius:20px;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;background:rgba(20,23,29,.96);border:1px solid #424955;box-shadow:0 12px 38px #000c;backdrop-filter:blur(16px)}
+ .mobile-dock button{display:flex;position:relative;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px;border:0;border-radius:13px;background:transparent;color:#a0a8b4;font-weight:650}
+ .mobile-dock button span{font-size:21px;line-height:1.1}
+ .mobile-dock button small{font-size:9px;line-height:1.2;letter-spacing:.1px}
+ .mobile-dock button.active{color:#ffb17c;background:linear-gradient(180deg,#4a2b1c,#2b1d17)}
+ .mobile-dock .dock-play{width:37px;height:33px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,#ff9b54,#e65b19);color:#17100b}
+ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ .more-nav-sheet{left:8px;right:8px;top:auto;bottom:calc(84px + env(safe-area-inset-bottom));width:auto;max-height:min(72dvh,680px);padding:16px 14px;transform:translateY(18px);border-radius:20px}
+ .more-nav-sheet.open{transform:translateY(0)}
+ .sheet-handle{display:block;width:38px;height:4px;border-radius:8px;background:#59616e;margin:0 auto 13px}
+ .more-nav-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .more-nav-grid button{min-height:74px;padding:11px 9px;font-size:11px}
+ .arcade-layout{grid-template-columns:minmax(0,1fr)}
+ .arcade-side{display:block}
+ .game-frame{min-height:250px}
+ #arcadeCanvas{aspect-ratio:1.5;height:auto}
+ .game-overlay{padding:10px}
+ .game-over-card{width:min(320px,100%);padding:14px 12px}
+ .game-big-icon{font-size:32px}
+ .game-over-card h2{font-size:19px}
+ .game-over-card p{font-size:12px;margin:7px 0 10px}
+ .game-over-card .btn{min-height:42px;padding:10px 14px}
+}
+@media(max-width:560px){
+ .more-nav-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .game-frame{min-height:245px}
+ #arcadeCanvas{aspect-ratio:1.42}
+ .arcade-hud{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .arcade-hud>div{padding:8px 5px}
+ .arcade-hud span{font-size:9px}
+ .arcade-hud b{font-size:18px}
+ .arcade-controls{grid-template-columns:1fr 1fr;gap:9px}
+ .arcade-shoot{grid-column:1/-1}
+ .arcade-mode-row{align-items:stretch}
+ .arcade-mode-row label{align-self:center}
+ .arcade-mode-row select{min-width:0}
+}
+@media(min-width:951px){
+ .app{grid-template-columns:250px minmax(0,1fr)}
+ .sidebar{position:sticky;top:0;height:100dvh;overflow-y:auto;overscroll-behavior:contain}
+ .sidebar .nav{display:flex;flex-direction:column;overflow:visible}
+ main{min-width:0}
+}
+
+
+/* COURT ELITE 7.1 — responsive sidebar and arcade polish */
+.sidebar{min-width:0}
+.sidebar .brand,.sidebar .nav,.sidebar .sidefoot{min-width:0}
+.sidebar .nav button{min-width:0;overflow-wrap:anywhere}
+.sidebar .sidefoot{margin-top:auto;white-space:normal;overflow-wrap:anywhere;line-height:1.55}
+@media(max-width:1024px){
+ .app{display:block!important;min-height:100dvh}
+ .sidebar{display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding:10px 14px!important;border:0!important;border-bottom:1px solid #303640!important;gap:0!important}
+ .sidebar .brand{display:flex!important;align-items:center!important;padding:2px 4px!important;border:0!important}
+ .sidebar .nav,.sidebar .sidefoot{display:none!important}
+ .mobile-dock{display:grid!important}
+ main{min-width:0!important;width:100%!important;padding:16px 14px calc(112px + env(safe-area-inset-bottom))!important}
+}
+@media(min-width:1025px){.sidebar{display:flex!important;flex-direction:column!important;height:100dvh!important;overflow:hidden!important}.sidebar .nav{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-height:0!important;overflow-y:auto!important}.sidebar .sidefoot{display:block!important;flex:0 0 auto!important}}
+.arcade-main{background:linear-gradient(145deg,#171d27,#101319 70%,#1b1715)}
+.game-frame{border-color:#58616d;box-shadow:0 18px 42px #0007,inset 0 1px #ffffff12}
+.arcade-hud>div{background:linear-gradient(145deg,#171c24,#101318);border-color:#343d49}
+.arcade-hud b{font-variant-numeric:tabular-nums;letter-spacing:-.8px}
+.arcade-controls .aim-control{min-width:0;padding:10px 12px;border:1px solid #303945;border-radius:12px;background:#11161d}
+.arcade-controls .aim-control label{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:800;color:#cbd2dc}
+.arcade-controls .aim-control label b{color:#ffad70}
+.arcade-controls input[type=range]{accent-color:#ff8b45}
+@media(max-width:560px){.arcade-controls .aim-control{padding:9px}.game-frame{border-radius:12px}}
+
+/* COURT ELITE 7.1 · full-court arcade controls */
+#arcadeCanvas{aspect-ratio:900/560;background:#101925;touch-action:none}
+.match-controls{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:14px;padding:12px;border:1px solid #343d49;border-radius:15px;background:#10151d;touch-action:none;user-select:none;-webkit-user-select:none}
+.dpad{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,43px);gap:5px;touch-action:none}
+.dpad button{border:1px solid #566273;border-radius:10px;background:linear-gradient(145deg,#293443,#151c26);color:#fff;font-size:17px;font-weight:900;touch-action:none;user-select:none}
+.dpad button[data-move=up]{grid-column:2}.dpad button[data-move=left]{grid-column:1;grid-row:2}.dpad button[data-move=down]{grid-column:2;grid-row:2}.dpad button[data-move=right]{grid-column:3;grid-row:2}
+.action-pad{display:grid;grid-template-columns:repeat(3,minmax(90px,1fr));gap:8px;flex:1}.action-pad button{min-height:48px;font-weight:900}
+@media(max-width:560px){.match-controls{gap:8px;padding:8px}.dpad{grid-template-columns:repeat(3,39px);grid-template-rows:repeat(2,39px);gap:4px}.action-pad{grid-template-columns:1fr 1fr;gap:6px}.action-pad #arcadeShoot{grid-column:1/-1}.action-pad button{min-height:43px;padding:8px 5px;font-size:12px}.arcade-hud b{font-size:15px}}
+
+</style></head>
+<body>
+<noscript><div style="padding:24px;background:#241710;color:white;text-align:center">Activa JavaScript para utilizar COURT ELITE.</div></noscript>
+
+<div class="splash" id="splash"><div class="splash-inner"><div class="splash-ball">🏀</div><h1>COURT ELITE</h1><p>YOUR GAME. YOUR LEGACY.</p><div class="loader"><span></span></div><div class="muted small" style="margin-top:14px">PREPARANDO TU CANCHA...</div></div></div>
+<div class="welcome" id="welcome"><div class="welcome-card"><div class="welcome-mark">🏀 <span class="eyebrow">BIENVENIDO A COURT ELITE</span></div><h2>Tu próxima versión<br><span style="color:var(--accent)">empieza aquí.</span></h2><p>Configura tu espacio deportivo para comenzar a registrar entrenamientos, partidos y objetivos.</p><div class="welcome-steps"><i></i><i></i><i></i></div><form id="welcomeForm"><div class="field"><label>¿Cómo te llamas?</label><input name="name" required placeholder="Nombre del jugador"></div><div class="field"><label>¿Qué rol tendrás en COURT ELITE?</label><select name="role"><option value="Jugador">Jugador</option><option value="Entrenador">Entrenador</option><option value="Jugador y entrenador">Jugador y entrenador</option><option value="Aficionado">Aficionado</option></select></div><div class="field"><label>Tu objetivo principal</label><select name="focus"><option>Mejorar mi rendimiento</option><option>Organizar mi equipo</option><option>Prepararme para competir</option><option>Seguir mis estadísticas</option></select></div><button class="btn" style="width:100%;margin-top:8px">Entrar a mi cancha →</button></form><div class="muted small" style="margin-top:13px">Podrás cambiar tu información desde Mi perfil.</div></div></div>
+
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">🏀</div><div><strong>COURT ELITE</strong><small>YOUR GAME. YOUR LEGACY.</small></div></div>
+ <nav class="nav" id="nav">
+  <div class="navlabel">Mi espacio</div>
+  <button class="active" data-page="dashboard"><span class="ico">▦</span>Inicio</button>
+  <button data-page="profile"><span class="ico">◉</span>Mi perfil</button>
+  <button data-page="training"><span class="ico">⚡</span>Entrenamientos</button>
+  <button data-page="matches"><span class="ico">🏆</span>Partidos</button>
+  <button data-page="shots"><span class="ico">◎</span>Mapa de tiros</button>
+  <button data-page="teams"><span class="ico">👥</span>Equipos</button>
+  <button data-page="goals"><span class="ico">🎯</span>Objetivos</button>
+  <button data-page="academy"><span class="ico">🎓</span>Academia</button>
+  <button data-page="wellness"><span class="ico">💧</span>Bienestar</button>
+  <button data-page="tools"><span class="ico">⏱</span>Herramientas</button>
+  <div class="navlabel">Planificación</div>
+  <button data-page="calendar"><span class="ico">▦</span>Calendario</button>
+  <button data-page="tactics"><span class="ico">✎</span>Pizarra táctica</button>
+  <button data-page="career"><span class="ico">⭐</span>Mi carrera</button>
+  <button data-page="competition"><span class="ico">🏆</span>Torneos</button>
+  <button data-page="courts"><span class="ico">📍</span>Canchas</button>
+  <button data-page="coach"><span class="ico">🧠</span>Coach inteligente</button>
+  <button data-page="community"><span class="ico">👥</span>Comunidad</button>
+  <button data-page="arcade"><span class="ico">🎮</span>Juego 2D / 3D</button>
+  <button data-page="players"><span class="ico">🧑‍🤝‍🧑</span>Jugadores</button>
+  <button data-page="online"><span class="ico">🌐</span>Competir online</button>
+  <button data-page="data"><span class="ico">☁</span>Datos y respaldo</button>
+ </nav>
+ <div class="sidefoot">COURT ELITE v7.1 · Tu juego. Tu legado.<br>Los datos se guardan en este dispositivo.</div>
+</aside>
+<main>
+ <header class="top"><div><div class="eyebrow" id="eyebrow">CENTRO DE RENDIMIENTO</div><h1 id="pageTitle">Tu juego empieza aquí.</h1></div><div class="topright"><span class="status-chip" id="connectionStatus"><i></i><span>En línea</span></span><button class="btn secondary" id="installBtn" hidden>＋ Instalar</button><div class="avatar" id="avatar" aria-label="Perfil del jugador">CE</div></div></header>
+ <section class="page active" id="dashboard">
+  <div id="quickActions"><button class="btn secondary" data-go="training">＋ Entrenamiento</button><button class="btn secondary" data-go="matches">＋ Partido</button><button class="btn secondary" data-go="shots">◎ Registrar tiro</button><button class="btn secondary" data-go="wellness">♡ Check-in</button></div>
+   <div class="card" style="background:linear-gradient(110deg,#382216,#1b1715 65%,#17191e);border-color:#65402b">
+   <div class="eyebrow">TEMPORADA EN CURSO</div><h2 style="font-size:24px;margin:7px 0">Cada entrenamiento cuenta.</h2><p class="muted" style="margin:0 0 15px">Registra tu trabajo, analiza tus partidos y lleva tu baloncesto al siguiente nivel.</p><div class="actions"><button class="btn" data-go="training">Registrar entrenamiento</button><button class="btn secondary" data-go="matches">Añadir partido</button></div>
+  </div>
+  <div class="grid stats">
+   <div class="card"><span class="staticon">🏀</span><div class="statlabel">PUNTOS TOTALES</div><div class="statvalue" id="sPoints">0</div><div class="statnote">En partidos registrados</div></div>
+   <div class="card"><span class="staticon">🏆</span><div class="statlabel">PARTIDOS</div><div class="statvalue" id="sMatches">0</div><div class="statnote" id="sRecord">0 victorias · 0 derrotas</div></div>
+   <div class="card"><span class="staticon">⚡</span><div class="statlabel">ENTRENAMIENTOS</div><div class="statvalue" id="sTraining">0</div><div class="statnote">Sesiones completadas</div></div>
+   <div class="card"><span class="staticon">🎯</span><div class="statlabel">PORCENTAJE DE TIRO</div><div class="statvalue" id="sPct">0%</div><div class="statnote" id="sShots">0 tiros registrados</div></div>
+  </div>
+  <div class="grid stats v6-efficiency" style="margin-top:16px">
+   <div class="card"><div class="statlabel">TIRO DE CAMPO</div><div class="statvalue" id="dashFgPct">—</div><div class="statnote" id="dashFgLine">Registra intentos en partidos</div></div>
+   <div class="card"><div class="statlabel">TRIPLES</div><div class="statvalue" id="dashTpPct">—</div><div class="statnote" id="dashTpLine">Anotados / intentados</div></div>
+   <div class="card"><div class="statlabel">TIROS LIBRES</div><div class="statvalue" id="dashFtPct">—</div><div class="statnote" id="dashFtLine">Anotados / intentados</div></div>
+   <div class="card"><div class="statlabel">PUNTOS POR PARTIDO</div><div class="statvalue" id="dashPpg">0.0</div><div class="statnote">Promedio de temporada</div></div>
+  </div>
+  <div class="grid cols">
+   <div class="card"><div class="cardhead"><h2>Rendimiento reciente</h2><span class="pill">PUNTOS</span></div><canvas id="performanceChart"></canvas></div>
+   <div class="card"><div class="cardhead"><h2>Tu semana</h2><span class="muted small">Entrenamientos</span></div><div id="weekProgress"></div><div class="progressrow"><span>Meta semanal</span><strong id="weekCount">0 / 4</strong></div><div class="bar"><span id="weekBar" style="width:0%"></span></div></div>
+  </div>
+
+  <div class="grid two" style="margin-top:16px">
+   <div class="card"><div class="cardhead"><h2>Tu nivel de temporada</h2><span class="pill">COURT ELITE RANK</span></div><div class="v3hero"><div class="eyebrow">PROGRESO ACUMULADO</div><div style="font-size:28px;font-weight:850;margin:4px 0" id="seasonRank">ROOKIE</div><div class="muted small" id="seasonXp">0 XP · Sigue trabajando para subir de nivel.</div></div><div class="progressrow"><span>Próximo nivel</span><strong id="rankProgress">0%</strong></div><div class="bar"><span id="rankBar" style="width:0%"></span></div><div class="v3kpis" style="margin-top:12px"><div class="v3kpi"><b id="dashMinutes">0</b><span>MIN ENTRENADOS</span></div><div class="v3kpi"><b id="dashWins">0</b><span>VICTORIAS</span></div><div class="v3kpi"><b id="dashStreak">0</b><span>RACHA DÍAS</span></div></div></div>
+   <div class="card"><div class="cardhead"><h2>Insignias desbloqueadas</h2><button class="btn ghost sm" data-go="academy">Ver academia</button></div><div id="dashboardBadges" class="list"></div></div>
+  </div>
+
+  <div class="grid two" style="margin-top:16px"><div class="card"><div class="cardhead"><h2>Últimos partidos</h2><button class="btn ghost sm" data-go="matches">Ver todos</button></div><div class="list" id="recentMatches"></div></div><div class="card"><div class="cardhead"><h2>Próximo objetivo</h2><button class="btn ghost sm" data-go="goals">Gestionar</button></div><div id="nextGoal"></div></div></div>
+ </section>
+ <section class="page" id="profile">
+  <div class="grid cols"><div class="card"><div class="cardhead"><h2>Ficha del jugador</h2><span class="pill">MI PERFIL</span></div>
+   <form id="profileForm"><div class="formgrid">
+    <div class="field"><label>Nombre del jugador</label><input name="name" placeholder="Tu nombre"></div><div class="field"><label>Posición</label><select name="position"><option value="">Seleccionar</option><option>Base</option><option>Escolta</option><option>Alero</option><option>Ala-pívot</option><option>Pívot</option></select></div>
+    <div class="field"><label>Altura (cm)</label><input name="height" type="number" min="100" max="250"></div><div class="field"><label>Peso (kg)</label><input name="weight" type="number" min="30" max="250"></div>
+    <div class="field"><label>Edad</label><input name="age" type="number" min="5" max="100"></div><div class="field"><label>Número de camiseta</label><input name="number" type="number" min="0" max="99"></div>
+    <div class="field"><label>Equipo actual</label><input name="team" placeholder="Nombre del equipo"></div><div class="field"><label>Ciudad</label><input name="city" placeholder="Tu ciudad"></div>
+   </div><div class="field" style="margin-top:12px"><label>Sobre mí / estilo de juego</label><textarea name="bio" placeholder="Describe tus fortalezas y lo que quieres mejorar..."></textarea></div><button class="btn">Guardar perfil</button></form>
+  </div><div class="card"><h2>Resumen deportivo</h2><div id="profileSummary" style="margin-top:15px"></div></div></div>
+ </section>
+ <section class="page" id="training">
+  <div class="grid cols"><div class="card"><div class="cardhead"><h2>Registrar sesión</h2><span class="pill">NUEVO ENTRENAMIENTO</span></div>
+   <form id="trainingForm"><div class="formgrid"><div class="field"><label>Tipo de entrenamiento</label><select name="type"><option>Tiro</option><option>Manejo de balón</option><option>Defensa</option><option>Condición física</option><option>Velocidad y salto</option><option>Entrenamiento completo</option><option>Partido / scrimmage</option></select></div><div class="field"><label>Fecha</label><input name="date" type="date" required></div><div class="field"><label>Duración (minutos)</label><input name="duration" type="number" min="1" required></div><div class="field"><label>Intensidad</label><select name="intensity"><option>Suave</option><option selected>Media</option><option>Alta</option></select></div></div><div class="field" style="margin-top:12px"><label>Notas / ejercicios realizados</label><textarea name="notes" placeholder="Ej. 50 tiros de media distancia, 20 bandejas..."></textarea></div><button class="btn">Guardar entrenamiento</button></form>
+  </div><div class="card"><h2>Rutinas recomendadas</h2><p class="muted small">Elige una rutina como guía y registra tu sesión al terminar.</p><div class="list" id="routines"></div></div></div>
+  <div class="card" style="margin-top:16px"><div class="cardhead"><h2>Historial de entrenamientos</h2><span class="muted small" id="trainingTotal">0 sesiones</span></div><div id="trainingList"></div></div>
+ </section>
+ <section class="page" id="matches">
+  <div class="grid cols"><div class="card"><div class="cardhead"><h2>Registrar partido</h2><span class="pill">ESTADÍSTICAS</span></div>
+   <form id="matchForm"><div class="formgrid"><div class="field"><label>Rival</label><input name="opponent" required placeholder="Equipo rival"></div><div class="field"><label>Fecha</label><input name="date" type="date" required></div><div class="field"><label>Tu equipo</label><input name="team" placeholder="Mi equipo"></div><div class="field"><label>Competición</label><input name="competition" placeholder="Liga / amistoso"></div>
+   <div class="field"><label>Puntos</label><input name="points" type="number" min="0" value="0"></div><div class="field"><label>Rebotes</label><input name="rebounds" type="number" min="0" value="0"></div><div class="field"><label>Asistencias</label><input name="assists" type="number" min="0" value="0"></div><div class="field"><label>Robos</label><input name="steals" type="number" min="0" value="0"></div><div class="field"><label>Tapones</label><input name="blocks" type="number" min="0" value="0"></div><div class="field"><label>Pérdidas</label><input name="turnovers" type="number" min="0" value="0"></div><div class="field"><label>Tiros anotados</label><input name="fgm" type="number" min="0" value="0"></div><div class="field"><label>Tiros intentados</label><input name="fga" type="number" min="0" value="0"></div><div class="field"><label>Triples anotados</label><input name="tpm" type="number" min="0" value="0"></div><div class="field"><label>Triples intentados</label><input name="tpa" type="number" min="0" value="0"></div><div class="field"><label>Tiros libres anotados</label><input name="ftm" type="number" min="0" value="0"></div><div class="field"><label>Tiros libres intentados</label><input name="fta" type="number" min="0" value="0"></div><div class="field"><label>Puntos del rival</label><input name="oppScore" type="number" min="0" value="0"></div></div><div class="formactions"><button class="btn">Guardar partido</button></div></form>
+  </div><div class="card"><h2>Promedios por partido</h2><div id="averages"></div><div class="divider"></div><h2 style="margin-top:20px">Récord</h2><div id="record" class="statvalue">0 - 0</div><div class="muted small">Victorias - derrotas</div></div></div>
+  <div class="card" style="margin-top:16px"><div class="cardhead"><h2>Historial de partidos</h2><span class="muted small" id="matchTotal">0 partidos</span></div><div id="matchList"></div></div>
+ </section>
+ <section class="page" id="shots">
+  <div class="grid cols"><div class="card"><div class="cardhead"><h2>Mapa de tiros</h2><span class="pill">TOCA LA CANCHA</span></div><p class="muted small">Selecciona el punto aproximado del lanzamiento. El registro se guarda en tu historial.</p>
+   <div class="courtwrap"><svg id="court" viewBox="0 0 500 300" role="img" aria-label="Cancha de baloncesto para registrar lanzamientos"><rect x="8" y="8" width="484" height="284" rx="5" fill="#b87543" stroke="#f2c18d" stroke-width="3"/><rect x="8" y="75" width="190" height="150" fill="none" stroke="#f5d5b3" stroke-width="2"/><path d="M198 75 A75 75 0 0 1 198 225" fill="none" stroke="#f5d5b3" stroke-width="2"/><path d="M8 48 A105 105 0 0 1 8 252" fill="none" stroke="#f5d5b3" stroke-width="2"/><circle cx="62" cy="150" r="7" fill="none" stroke="#fff1dd" stroke-width="3"/><path d="M8 137 H62 M8 163 H62" stroke="#fff1dd" stroke-width="2"/><line x1="250" y1="8" x2="250" y2="292" stroke="#f5d5b3" stroke-width="2" opacity=".5"/><circle cx="250" cy="150" r="42" fill="none" stroke="#f5d5b3" stroke-width="2"/><g id="shotDots"></g></svg><div class="courtlegend"><span><i class="dot" style="background:#50d890"></i>Encestado</span><span><i class="dot" style="background:#ff5f68"></i>Fallado</span><span>Cancha vista desde arriba · media cancha</span></div></div>
+   <div class="actions" style="margin-top:14px"><button class="btn" id="madeShot">✓ Encestado</button><button class="btn danger" id="missShot">✕ Fallado</button><button class="btn secondary" id="undoShot">Deshacer último</button></div><p class="muted small" id="shotHint">Toca la cancha y elige si fue encestado o fallado.</p>
+  </div><div class="card"><h2>Precisión de tiro</h2><div class="statvalue" id="shotPct">0%</div><div class="muted small" id="shotCount">0 lanzamientos</div><div style="margin-top:20px" id="zoneStats"></div><div class="actions" style="margin-top:20px"><button class="btn ghost sm" id="clearShots">Borrar tiros</button></div></div></div>
+ </section>
+ <section class="page" id="teams">
+  <div class="grid cols"><div class="card"><h2>Crear equipo</h2><form id="teamForm" style="margin-top:14px"><div class="field"><label>Nombre del equipo</label><input name="name" required placeholder="Ej. Somoto Warriors"></div><div class="field"><label>Entrenador</label><input name="coach" placeholder="Nombre del entrenador"></div><div class="field"><label>Ciudad / liga</label><input name="league" placeholder="Ciudad o competición"></div><button class="btn">Crear equipo</button></form></div><div class="card"><h2>Gestión de equipos</h2><p class="muted small">Crea tus equipos y administra jugadores desde esta sección.</p><div id="teamList" class="list"></div></div></div>
+ </section>
+ <section class="page" id="goals">
+  <div class="grid cols"><div class="card"><h2>Crear objetivo</h2><form id="goalForm" style="margin-top:14px"><div class="field"><label>Objetivo</label><input name="title" required placeholder="Ej. Mejorar mi tiro de tres"></div><div class="formgrid"><div class="field"><label>Meta numérica</label><input name="target" type="number" min="1" value="10" required></div><div class="field"><label>Unidad</label><select name="unit"><option>sesiones</option><option>puntos</option><option>tiros</option><option>minutos</option><option>partidos</option><option>repeticiones</option></select></div></div><div class="field" style="margin-top:12px"><label>Fecha límite</label><input name="due" type="date"></div><button class="btn">Añadir objetivo</button></form></div><div class="card"><h2>Mis objetivos</h2><p class="muted small">Actualiza el progreso a medida que avances.</p><div class="list" id="goalList"></div></div></div>
+ </section>
+ <section class="page" id="tools">
+  <div class="grid two"><div class="card"><div class="cardhead"><h2>Marcador de partido</h2><span class="pill">EN VIVO</span></div><div class="scoreboard"><div class="team-score"><strong id="homeName">LOCAL</strong><b id="homeScore">0</b><div class="score-controls"><button class="btn sm" data-score="home:1">+1</button><button class="btn sm" data-score="home:2">+2</button><button class="btn sm" data-score="home:3">+3</button></div></div><div class="team-score"><strong id="awayName">VISITANTE</strong><b id="awayScore">0</b><div class="score-controls"><button class="btn sm" data-score="away:1">+1</button><button class="btn sm" data-score="away:2">+2</button><button class="btn sm" data-score="away:3">+3</button></div></div></div><div class="formgrid" style="margin-top:12px"><div class="field"><label>Equipo local</label><input id="homeInput" value="LOCAL"></div><div class="field"><label>Equipo visitante</label><input id="awayInput" value="VISITANTE"></div></div><div class="actions"><button class="btn secondary" id="undoScore">-1 local / visitante</button><button class="btn danger" id="resetScore">Reiniciar marcador</button></div></div>
+  <div class="card"><div class="cardhead"><h2>Cronómetro</h2><span class="pill">RELOJ DE JUEGO</span></div><div class="timer" id="clock">10:00</div><div class="formgrid"><div class="field"><label>Duración del periodo (min)</label><input id="periodLength" type="number" min="1" max="30" value="10"></div><div class="field"><label>Periodo</label><select id="period"><option>1</option><option>2</option><option>3</option><option>4</option><option>OT</option></select></div></div><div class="actions"><button class="btn" id="startClock">Iniciar</button><button class="btn secondary" id="pauseClock">Pausar</button><button class="btn ghost" id="resetClock">Reiniciar</button></div><p class="muted small" id="clockStatus">Listo para comenzar.</p></div></div>
+  <div class="grid two" style="margin-top:16px"><div class="card"><h2>GPS · Entrenamiento al aire libre</h2><p class="muted small">Registra distancia y tiempo mientras corres o haces ejercicios. Requiere permiso de ubicación y conexión segura (HTTPS).</p><div class="statvalue" id="gpsDistance">0.00 km</div><div class="muted small" id="gpsStatus">GPS detenido.</div><div class="actions" style="margin-top:15px"><button class="btn" id="gpsStart">Iniciar GPS</button><button class="btn secondary" id="gpsStop">Detener y guardar</button></div></div><div class="card"><h2>Datos de GPS</h2><div id="gpsInfo" class="muted small">Al iniciar, se mostrarán la precisión y la duración de tu recorrido.</div><p class="muted small" style="margin-top:20px">El GPS puede consumir batería. Úsalo al aire libre y mantén la pantalla activa.</p></div></div>
+ </section>
+
+ <section class="page" id="calendar">
+  <div class="sectionintro"><div><div class="eyebrow">PLANIFICACIÓN SEMANAL</div><h2 class="sectiontitle">Tu calendario deportivo</h2><p>Organiza prácticas, partidos, descanso y compromisos del equipo.</p></div><span class="badge-stat">📅 Agenda personal</span></div>
+  <div class="grid cols"><div class="card"><h2>Agregar evento</h2><form id="eventForm" style="margin-top:14px"><div class="field"><label>Nombre del evento</label><input name="title" required placeholder="Ej. Entrenamiento de tiro"></div><div class="formgrid"><div class="field"><label>Fecha</label><input name="date" type="date" required></div><div class="field"><label>Hora</label><input name="time" type="time"></div></div><div class="field" style="margin-top:12px"><label>Tipo</label><select name="type"><option>Entrenamiento</option><option>Partido</option><option>Torneo</option><option>Recuperación</option><option>Reunión</option></select></div><div class="field"><label>Ubicación / notas</label><input name="notes" placeholder="Cancha, gimnasio..."></div><button class="btn">Guardar evento</button></form></div><div class="card"><div class="cardhead"><h2>Próximos eventos</h2><span class="pill">AGENDA</span></div><div class="list" id="eventList"></div></div></div>
+  <div class="card" style="margin-top:16px"><div class="cardhead"><h2>Vista mensual</h2><div class="actions"><button class="btn ghost sm" id="prevMonth">←</button><strong id="monthLabel"></strong><button class="btn ghost sm" id="nextMonth">→</button></div></div><div class="calendar-grid" id="calendarGrid"></div></div>
+ </section>
+ <section class="page" id="tactics">
+  <div class="sectionintro"><div><div class="eyebrow">ESTRATEGIA DE EQUIPO</div><h2 class="sectiontitle">Pizarra táctica</h2><p>Diseña jugadas, marca posiciones y explica movimientos a tu equipo.</p></div><span class="badge-stat">✎ Modo entrenador</span></div>
+  <div class="grid cols"><div class="card"><div class="cardhead"><h2>Cancha de estrategia</h2><span class="pill">INTERACTIVA</span></div><div class="board-tools"><button class="btn sm" id="addOffense">＋ Jugador ataque</button><button class="btn secondary sm" id="addDefense">＋ Defensa</button><button class="btn ghost sm" id="clearBoard">Limpiar pizarra</button></div><div class="tactic-board"><svg id="tacticBoard" viewBox="0 0 600 390" aria-label="Pizarra táctica de baloncesto"><rect x="8" y="8" width="584" height="374" rx="7" fill="#b87543" stroke="#f5d5b3" stroke-width="3"/><rect x="8" y="92" width="190" height="206" fill="none" stroke="#fff0df" stroke-width="2"/><path d="M198 92 A103 103 0 0 1 198 298" fill="none" stroke="#fff0df" stroke-width="2"/><path d="M8 38 A150 150 0 0 1 8 352" fill="none" stroke="#fff0df" stroke-width="2"/><circle cx="60" cy="195" r="9" fill="none" stroke="#fff0df" stroke-width="3"/><path d="M8 180H60M8 210H60" stroke="#fff0df" stroke-width="2"/><line x1="300" y1="8" x2="300" y2="382" stroke="#fff0df" opacity=".5" stroke-width="2"/><circle cx="300" cy="195" r="48" fill="none" stroke="#fff0df" opacity=".6" stroke-width="2"/><g id="tacticTokens"></g><g id="tacticArrows"></g></svg></div><p class="muted small">Toca “Jugador ataque” o “Defensa” para añadir fichas. Arrástralas para cambiar posiciones. Selecciona una ficha y toca “Dibujar movimiento” para trazar una ruta.</p><div class="actions"><button class="btn secondary" id="drawMove">Dibujar movimiento</button><button class="btn ghost" id="finishMove">Finalizar trazo</button></div></div><div class="card"><h2>Playbook · Mis jugadas</h2><form id="playForm" style="margin-top:14px"><div class="field"><label>Nombre de la jugada</label><input name="name" required placeholder="Ej. Pick and roll"></div><div class="field"><label>Descripción</label><textarea name="description" placeholder="Explica el movimiento, bloqueos y opciones..."></textarea></div><button class="btn">Guardar jugada</button></form><div class="list" id="playList" style="margin-top:14px"></div></div></div>
+ </section>
+
+ <section class="page" id="academy">
+  <div class="sectionintro"><div><div class="eyebrow">DESARROLLO TÉCNICO</div><h2 class="sectiontitle">Academia COURT ELITE</h2><p>Biblioteca de ejercicios para trabajar fundamentos. Elige un ejercicio y llévalo a tu registro.</p></div><span class="badge-stat">🎓 Drill library</span></div>
+  <div class="card"><div class="cardhead"><h2>Biblioteca de ejercicios</h2><span class="pill">6 RUTINAS</span></div><div class="drillgrid" id="drillGrid"></div></div>
+  <div class="card" style="margin-top:16px"><div class="cardhead"><h2>Mis logros</h2><span class="muted small">Se actualizan con tus registros</span></div><div class="list" id="achievementList"></div></div>
+ </section>
+ <section class="page" id="wellness">
+  <div class="sectionintro"><div><div class="eyebrow">RECUPERACIÓN Y HÁBITOS</div><h2 class="sectiontitle">Centro de bienestar</h2><p>Registra cómo te sientes, hidrátate y cuida tu recuperación para entrenar mejor.</p></div><span class="badge-stat">💧 Daily check-in</span></div>
+  <div class="grid cols">
+   <div class="card"><div class="cardhead"><h2>Hidratación diaria</h2><span class="pill">META 8 VASOS</span></div><div class="statvalue" id="waterCount">0 / 8</div><div class="muted small">Marca un vaso cada vez que tomes agua.</div><div class="watertrack" id="waterTrack"></div><div class="actions"><button class="btn secondary" id="waterMinus">− Quitar vaso</button><button class="btn" id="waterPlus">＋ Añadir vaso</button><button class="btn ghost" id="waterReset">Reiniciar</button></div></div>
+   <div class="card"><div class="cardhead"><h2>Check-in de hoy</h2><span class="pill" id="wellnessDateLabel">HOY</span></div><form id="wellnessForm"><div class="field"><label>Horas de sueño</label><input name="sleep" type="number" min="0" max="24" step=".5" placeholder="Ej. 8"></div><div class="field"><label>¿Cómo está tu energía?</label><div class="moodrow" id="moodChoices"><button type="button" class="moodbtn" data-mood="Baja">😴 Baja</button><button type="button" class="moodbtn" data-mood="Media">🙂 Media</button><button type="button" class="moodbtn" data-mood="Alta">🔥 Alta</button></div><input type="hidden" name="mood" value="Media"></div><div class="field"><label>Fatiga o molestias (0 a 10)</label><input name="fatigue" type="number" min="0" max="10" value="0"></div><div class="field"><label>Notas</label><textarea name="notes" placeholder="Cómo te sientes, recuperación, molestias..."></textarea></div><button class="btn">Guardar check-in</button></form></div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="cardhead"><h2>Historial de bienestar</h2><span class="muted small">Últimos registros</span></div><div id="wellnessHistory" class="list"></div></div>
+ </section>
+
+ <section class="page" id="players">
+  <div class="sectionintro"><div><div class="eyebrow">ROSTER MANAGEMENT</div><h2 class="sectiontitle">Jugadores</h2><p>Construye tu plantilla local, asigna posiciones y administra números de camiseta.</p></div><span class="badge-stat">👥 ROSTER</span></div>
+  <div class="grid cols"><div class="card"><h2>Agregar jugador</h2><form id="rosterForm" style="margin-top:14px"><div class="field"><label>Nombre</label><input name="name" required maxlength="70" placeholder="Nombre del jugador"></div><div class="formgrid"><div class="field"><label>Posición</label><select name="position"><option>Base</option><option>Escolta</option><option>Alero</option><option>Ala-pívot</option><option>Pívot</option><option>Entrenador</option></select></div><div class="field"><label>Dorsal</label><input name="number" type="number" min="0" max="99" value="0"></div></div><div class="field"><label>Equipo</label><input name="team" placeholder="Equipo / club"></div><button class="btn">＋ Añadir a la plantilla</button></form></div><div class="card"><div class="cardhead"><h2>Mi plantilla</h2><span class="pill" id="rosterCount">0 JUGADORES</span></div><div class="list" id="rosterList"></div></div></div>
+ </section>
+ <section class="page" id="online">
+  <div class="sectionintro"><div><div class="eyebrow">ONLINE COMPETITIVE</div><h2 class="sectiontitle">Centro online</h2><p>Prepara tu identidad competitiva y la conexión para jugar con otras personas.</p></div><span class="badge-stat">🌐 ONLINE HUB</span></div>
+  <div class="card" style="border-color:#70452d;background:linear-gradient(120deg,#2a1d16,#171a20 65%)"><div class="eyebrow">ESTADO DE SERVIDOR</div><h2 style="margin:8px 0">Multijugador pendiente de conectar</h2><p class="muted">La aplicación puede registrar partidos, equipos y torneos en este dispositivo. Para salas online, cuentas compartidas, chat y partidas sincronizadas hace falta configurar un backend real. No se ha conectado ningún servidor todavía.</p><span class="pill">MODO LOCAL · SIN SERVIDOR</span></div>
+  <div class="grid cols" style="margin-top:16px"><div class="card"><h2>Identidad de jugador</h2><p class="muted small">Esta información se usará al habilitar el servicio online.</p><div class="field"><label>Nombre visible</label><input id="onlineDisplayName" maxlength="40" placeholder="Tu nombre competitivo"></div><div class="field"><label>Región</label><select id="onlineRegion"><option value="Nicaragua">Nicaragua</option><option value="Centroamérica">Centroamérica</option><option value="Global">Global</option></select></div><button class="btn secondary" id="saveOnlineIdentity">Guardar identidad</button></div><div class="card"><h2>Qué falta para activar online</h2><div class="list"><div class="item"><strong>Autenticación</strong><span class="muted small">Registro e inicio de sesión seguros.</span></div><div class="item"><strong>Base de datos compartida</strong><span class="muted small">Jugadores, equipos, torneos y estadísticas en la nube.</span></div><div class="item"><strong>Tiempo real</strong><span class="muted small">Salas, invitaciones y marcador sincronizado.</span></div><div class="item"><strong>Servidor de partidas</strong><span class="muted small">Emparejamiento y validación de resultados.</span></div></div></div></div>
+ </section>
+ <section class="page" id="data">
+  <div class="grid two"><div class="card"><h2>Respaldo de datos</h2><p class="muted small">Exporta todos tus datos a un archivo JSON para guardarlos o transferirlos a otro dispositivo.</p><button class="btn" id="exportData">Descargar respaldo</button> <button class="btn secondary" id="exportCsv">Exportar estadísticas CSV</button><p class="muted small" id="backupStatus" style="margin-top:10px">Respaldo local de recuperación activado cuando hay una versión anterior guardada.</p><div class="field" style="margin-top:18px"><label>Importar respaldo JSON</label><input type="file" id="importFile" accept=".json,application/json"></div><button class="btn secondary" id="importData">Importar archivo</button></div><div class="card"><h2>Sincronización entre dispositivos</h2><p class="muted small">Esta versión guarda los datos localmente en el navegador. Para sincronización automática entre varios teléfonos se necesita conectar una base de datos y autenticación en la nube.</p><div class="pill" style="display:inline-block">MODO LOCAL ACTIVO</div><p class="muted small" style="margin-top:14px">Mientras tanto, utiliza Exportar e Importar para mover tu información de forma segura.</p></div></div>
+  <div class="card" style="margin-top:16px"><h2>Privacidad y mantenimiento</h2><p class="muted small">Tus registros permanecen en este navegador. No se envían a ningún servidor. Si borras los datos del navegador, puedes perderlos si no tienes un respaldo.</p><button class="btn danger" id="clearAll">Borrar todos los datos</button></div>
+ </section>
+
+ <section class="page" id="career">
+  <div class="sectionintro"><div><div class="eyebrow">TU HISTORIA DEPORTIVA</div><h2 class="sectiontitle">Mi carrera</h2><p>Tu tarjeta de jugador, evolución y récords personales.</p></div><span class="badge-stat">⭐ PLAYER CARD</span></div>
+  <div class="grid cols">
+   <div class="card" id="playerCard">
+    <div class="eyebrow">COURT ELITE · PLAYER CARD</div><div class="career-card">
+     <div><div class="muted small">OVERALL</div><div class="career-ovr" id="careerOvr">50</div><div class="pill" id="careerRank">ROOKIE</div></div>
+     <div class="career-info"><h2 id="careerName">Jugador</h2><div id="careerPosition" class="muted">Posición por definir</div><div class="career-number" id="careerNumber">#00</div><div class="muted small" id="careerTeam">Sin equipo</div></div>
+     <div class="career-ball">🏀</div>
+    </div>
+    <div class="grid two" id="careerStats"></div>
+    <div class="actions" style="margin-top:14px"><button class="btn" id="sharePlayerCard">Compartir tarjeta</button><button class="btn secondary" data-go="profile">Editar perfil</button></div>
+   </div>
+   <div class="card"><h2>Récords personales</h2><p class="muted small">Registra tus mejores marcas y actualízalas cuando superes tus límites.</p>
+    <form id="recordForm" style="margin-top:14px"><div class="field"><label>Prueba</label><select name="type"><option>Salto vertical (cm)</option><option>Velocidad  sprint 20 m (segundos)</option><option>Tiros libres consecutivos</option><option>Triples en 1 minuto</option><option>Flexiones seguidas</option><option>Otro récord</option></select></div><div class="formgrid"><div class="field"><label>Marca</label><input name="value" type="number" step="0.01" min="0" required></div><div class="field"><label>Fecha</label><input name="date" type="date" required></div></div><div class="field"><label>Notas</label><input name="notes" placeholder="Lugar, condiciones..."></div><button class="btn">Guardar récord</button></form>
+    <div class="list" id="recordList" style="margin-top:14px"></div>
+   </div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="cardhead"><div><div class="eyebrow">PROGRESSION SYSTEM</div><h2>Recompensas y logros</h2></div><span class="pill" id="rewardXp">0 XP</span></div><div class="progressrow"><span>Progreso al siguiente nivel</span><strong id="rewardProgress">0%</strong></div><div class="bar"><span id="rewardBar" style="width:0%"></span></div><div class="grid stats" id="rewardGrid" style="margin-top:14px"></div></div>
+ </section>
+ <section class="page" id="competition">
+  <div class="sectionintro"><div><div class="eyebrow">ORGANIZA EL JUEGO</div><h2 class="sectiontitle">Torneos y competencias</h2><p>Crea competencias locales y lleva el control de los resultados en este dispositivo.</p></div><span class="badge-stat">🏆 TOURNAMENT HUB</span></div>
+  <div class="grid cols"><div class="card"><h2>Crear torneo</h2><form id="tournamentForm" style="margin-top:14px"><div class="field"><label>Nombre del torneo</label><input name="name" required placeholder="Ej. Copa de verano"></div><div class="formgrid"><div class="field"><label>Formato</label><select name="format"><option>Todos contra todos</option><option>Eliminación directa</option><option>Amistoso</option></select></div><div class="field"><label>Fecha de inicio</label><input name="date" type="date" required></div></div><div class="field"><label>Equipos (separados por coma)</label><textarea name="teams" required placeholder="Tigres, Halcones, Warriors, Lakers"></textarea></div><button class="btn">Crear competencia</button></form></div>
+   <div class="card"><h2>Mis competencias</h2><div id="tournamentList" class="list" style="margin-top:12px"></div></div></div>
+  <div class="card" style="margin-top:16px"><h2>Registrar resultado</h2><form id="tournamentGameForm" class="formgrid" style="margin-top:14px"><div class="field"><label>Torneo</label><select name="tournament" id="gameTournament" required></select></div><div class="field"><label>Equipo A</label><input name="a" required></div><div class="field"><label>Puntos A</label><input name="pa" type="number" min="0" required></div><div class="field"><label>Equipo B</label><input name="b" required></div><div class="field"><label>Puntos B</label><input name="pb" type="number" min="0" required></div><button class="btn">Guardar resultado</button></form><div id="tournamentStandings" style="margin-top:16px"></div></div>
+ </section>
+ <section class="page" id="courts">
+  <div class="sectionintro"><div><div class="eyebrow">ENCUENTRA DÓNDE JUGAR</div><h2 class="sectiontitle">Canchas y ubicaciones</h2><p>Guarda canchas, obtén tu ubicación y abre rutas en tu aplicación de mapas.</p></div><span class="badge-stat">📍 COURT FINDER</span></div>
+  <div class="grid cols"><div class="card"><h2>Mi ubicación</h2><p class="muted small">Usa GPS para centrarte y buscar canchas públicas cercanas en Google Maps.</p><div id="courtLocation" class="muted small">Ubicación no consultada.</div><div class="actions" style="margin-top:12px"><button class="btn" id="findNearbyCourts">Buscar canchas cercanas</button><button class="btn secondary" id="openCourtMap">Abrir mapa</button></div><div class="map-placeholder" id="courtMapPreview">📍<br>Activa tu ubicación para explorar canchas cercanas.</div></div>
+   <div class="card"><h2>Guardar una cancha</h2><form id="courtForm" style="margin-top:14px"><div class="field"><label>Nombre</label><input name="name" required placeholder="Cancha del barrio"></div><div class="field"><label>Dirección o referencia</label><input name="address" required placeholder="Barrio, ciudad, referencia"></div><div class="field"><label>Notas</label><textarea name="notes" placeholder="Horario, superficie, iluminación..."></textarea></div><button class="btn">Guardar cancha</button></form><div class="list" id="courtList" style="margin-top:14px"></div></div></div>
+ </section>
+ <section class="page" id="coach">
+  <div class="sectionintro"><div><div class="eyebrow">ANÁLISIS DE TU PROGRESO</div><h2 class="sectiontitle">Coach inteligente</h2><p>Recomendaciones automáticas basadas en tus registros. No sustituye a un entrenador ni evalúa lesiones.</p></div><span class="badge-stat">🧠 SMART COACH</span></div>
+  <div class="grid two"><div class="card"><div class="cardhead"><h2>Tu diagnóstico deportivo</h2><button class="btn sm" id="refreshCoach">Actualizar análisis</button></div><div id="coachInsights" class="list"></div></div><div class="card"><h2>Plan de enfoque semanal</h2><p class="muted small">Sugerencias ajustadas a tus estadísticas actuales.</p><div id="coachPlan" class="list"></div><button class="btn secondary" id="coachAddGoal" style="margin-top:12px">Crear objetivo recomendado</button></div></div>
+ </section>
+ <section class="page" id="community">
+  <div class="sectionintro"><div><div class="eyebrow">TU ENTORNO DEPORTIVO</div><h2 class="sectiontitle">Comunidad</h2><p>Prepara publicaciones y desafíos personales. En esta versión se guardan localmente; no se publican en internet.</p></div><span class="badge-stat">👥 COMMUNITY</span></div>
+  <div class="grid cols"><div class="card"><h2>Compartir una actualización</h2><form id="postForm" style="margin-top:14px"><div class="field"><label>¿Qué quieres compartir?</label><textarea name="text" required maxlength="500" placeholder="Hoy trabajé en mi tiro de tres..."></textarea></div><div class="field"><label>Tipo</label><select name="type"><option>Entrenamiento</option><option>Logro</option><option>Desafío</option><option>Partido</option></select></div><button class="btn">Publicar en mi diario</button></form><div class="pill" style="margin-top:12px">DIARIO LOCAL · SOLO ESTE DISPOSITIVO</div></div>
+   <div class="card"><h2>Retos personales</h2><div id="challengeList" class="list"></div><button class="btn secondary" id="newChallenge" style="margin-top:12px">Generar nuevo reto</button></div></div>
+  <div class="card" style="margin-top:16px"><h2>Actividad reciente</h2><div id="communityFeed" class="list" style="margin-top:12px"></div></div>
+ </section>
+
+
+ <section class="page" id="arcade">
+  <div class="sectionintro"><div><div class="eyebrow">COURT ELITE ARCADE</div><h2 class="sectiontitle">Desafío de tiros</h2><p>Partido arcade 3 contra 3: controla al jugador, crea espacios, recibe pases y busca el tiro.</p></div><span class="badge-stat">🎮 MINI GAME</span></div>
+  <div class="arcade-layout">
+   <div class="card arcade-main">
+    <div class="arcade-hud"><div><span class="muted small">MARCADOR</span><b id="arcadeScore">0 - 0</b></div><div><span class="muted small">RELOJ</span><b id="arcadeTime">90</b></div><div><span class="muted small">POSESIÓN</span><b id="arcadeStreak">TU BALÓN</b></div><div><span class="muted small">RÉCORD</span><b id="arcadeBest">0</b></div></div>
+    <div class="game-frame"><canvas id="arcadeCanvas" aria-label="Partido de baloncesto arcade 3 contra 3: controla a tu jugador, pasa, lanza y defiende"></canvas><div class="game-overlay" id="arcadeOverlay"><div class="game-over-card"><div class="game-big-icon">🏀</div><h2 id="arcadeOverlayTitle">¿Listo para jugar?</h2><p id="arcadeOverlayText">Elige tu ángulo, calcula la fuerza y consigue la mayor puntuación. Pulsa empezar cuando estés listo.</p><button class="btn" id="arcadeStart">EMPEZAR PARTIDA</button></div></div></div>
+    <div class="arcade-mode-row"><label for="arcadeMode">DURACIÓN</label><select id="arcadeMode"><option value="90">Rápido · 90 segundos</option><option value="180">Partido · 3 minutos</option><option value="300">Completo · 5 minutos</option></select><button class="btn secondary sm" id="arcadePause" disabled>Ⅱ Pausar</button></div>
+    <div class="match-controls">
+      <div class="dpad" aria-label="Controles de movimiento"><button data-move="up" aria-label="Arriba">▲</button><button data-move="left" aria-label="Izquierda">◀</button><button data-move="down" aria-label="Abajo">▼</button><button data-move="right" aria-label="Derecha">▶</button></div>
+      <div class="action-pad"><button class="btn arcade-shoot" id="arcadeShoot">🏀 TIRAR</button><button class="btn secondary" id="arcadePass">↗ PASAR</button><button class="btn secondary" id="arcadeSteal">✋ ROBAR</button></div>
+     </div>
+    <div class="arcade-mobile-hint">PC: WASD o flechas para moverte · ESPACIO/J para tirar · K para pasar · E para robar. Móvil: mantén pulsadas las flechas y usa los botones. Tras recibir un pase, pulsa TIRAR para lanzar con tu compañero.</div>
+   </div>
+   <div class="card arcade-side"><h2>Cómo jugar</h2><div class="arcade-instruction"><b>1.</b><span>Muévete por la cancha y busca espacio para atacar.</span></div><div class="arcade-instruction"><b>2.</b><span>Pasa a tus compañeros para crear oportunidades de tiro.</span></div><div class="arcade-instruction"><b>3.</b><span>Presiona al rival y usa ROBAR cuando estés cerca.</span></div><div class="arcade-tip"><strong>🏀 Reglas rápidas</strong><p>Los tiros cercanos valen 2 y los lejanos 3. Los defensores presionan, el rival también anota y el resultado final se guarda en tus partidos.</p></div><div class="arcade-bestline">🏆 Récord personal: <strong id="arcadeBestSide">0</strong> puntos</div><button class="btn secondary" id="arcadeResetBest">Reiniciar récord</button></div>
+  </div>
+  <div class="card" style="margin-top:18px"><div class="cardhead"><div><div class="eyebrow">PERSPECTIVE COURT</div><h2>Vista de cancha en perspectiva · Desafío de tiro</h2></div><span class="pill">PRÁCTICA 2.5D</span></div><p class="muted small">Entrenamiento de lanzamiento en perspectiva 2.5D. Es un modo de práctica visual, separado del partido 3 contra 3; no es un motor 3D poligonal.</p><div class="game-frame"><canvas id="court3dCanvas" aria-label="Cancha de baloncesto en perspectiva interactiva"></canvas></div><div class="row" style="justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap"><div><strong id="court3dScore">0</strong> puntos · <span id="court3dShots">0</span> tiros</div><button class="btn" id="court3dShoot">🏀 Lanzar balón</button><button class="btn secondary" id="court3dReset">Reiniciar desafío</button></div><div class="muted small" id="court3dFeedback" style="margin-top:8px">Pulsa lanzar para probar tu precisión desde la línea.</div></div>
+ </section>
+
+</main></div>
+<nav class="mobile-dock" id="mobileDock" aria-label="Navegación principal">
+ <button data-page="dashboard" class="active"><span>⌂</span><small>Inicio</small></button>
+ <button data-page="training"><span>⚡</span><small>Entrenar</small></button>
+ <button data-page="arcade"><span class="dock-play">🏀</span><small>Jugar</small></button>
+ <button data-page="shots"><span>◎</span><small>Progreso</small></button>
+ <button type="button" id="moreNavButton" aria-label="Abrir más secciones" aria-controls="moreNavSheet" aria-expanded="false"><span>☰</span><small>Más</small></button>
+</nav>
+<div class="more-nav-backdrop" id="moreNavBackdrop"></div>
+<section class="more-nav-sheet" id="moreNavSheet" aria-label="Más secciones">
+ <div class="sheet-handle"></div><div class="sheet-head"><div><b>Explorar COURT ELITE</b><small>Todas tus herramientas deportivas</small></div><button id="closeMoreNav" aria-label="Cerrar menú">✕</button></div>
+ <div class="more-nav-grid" id="moreNavGrid"></div>
+</section>
+
+<div class="toast" id="toast"></div>
+<script>
+const KEY='courtEliteData_v1'; // Se conserva para compatibilidad total con COURT ELITE 5.x.
+const BACKUP_KEY='courtEliteData_v1_recovery';
+const DATA_VERSION=7;
+const COLLECTIONS=['trainings','matches','shots','teams','goals','events','plays','wellness','records','tournaments','courts','posts','challenges','players','rewards'];
+const blank={profile:{},trainings:[],matches:[],shots:[],teams:[],goals:[],events:[],plays:[],wellness:[],records:[],tournaments:[],courts:[],posts:[],challenges:[],players:[],rewards:[],onboarded:false,settings:{},dataVersion:DATA_VERSION};
+let db=load(),pendingShot=null,score={home:0,away:0},seconds=600,clockTimer=null,gpsWatch=null,gpsStartTime=0,gpsLast=null,gpsMeters=0,gpsPoints=0;
+function normalizeData(x){
+ if(!x||typeof x!=='object'||Array.isArray(x))throw new Error('Formato no válido');
+ const d={...blank,...x};
+ for(const k of COLLECTIONS)if(!Array.isArray(d[k]))d[k]=[];
+ if(!d.profile||typeof d.profile!=='object'||Array.isArray(d.profile))d.profile={};
+ if(!d.settings||typeof d.settings!=='object'||Array.isArray(d.settings))d.settings={};
+ d.dataVersion=DATA_VERSION;
+ return d;
+}
+function load(){
+ for(const key of [KEY,BACKUP_KEY]){
+  try{const raw=localStorage.getItem(key);if(!raw)continue;return normalizeData(JSON.parse(raw))}
+  catch(e){console.warn('No se pudo recuperar '+key,e)}
+ }
+ return JSON.parse(JSON.stringify(blank));
+}
+function save(){
+ try{
+  const previous=localStorage.getItem(KEY);
+  if(previous){try{localStorage.setItem(BACKUP_KEY,previous)}catch(backupError){console.warn('Respaldo de recuperación omitido por espacio',backupError)}}
+  db.dataVersion=DATA_VERSION;
+  localStorage.setItem(KEY,JSON.stringify(db));
+  renderAll();return true;
+ }catch(e){toast('No se pudo guardar: almacenamiento lleno. Descarga un respaldo y libera espacio.');return false}
+}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function val(f,n){return f.elements[n]?.value?.trim()||''}
+function num(f,n){return Number(f.elements[n]?.value||0)}
+function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function fmtDate(d){if(!d)return 'Sin fecha';return new Date(d+'T12:00:00').toLocaleDateString('es-NI',{day:'2-digit',month:'short',year:'numeric'})}
+function navTo(id){const target=document.getElementById(id);if(!target||!target.classList.contains('page'))return;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>{const active=b.dataset.page===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});document.getElementById('moreNavButton')?.classList.toggle('active',!['dashboard','training','arcade','shots'].includes(id));closeMoreMenu();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});let names={dashboard:['CENTRO DE RENDIMIENTO','Tu juego empieza aquí.'],profile:['IDENTIDAD DEPORTIVA','Construye tu perfil.'],training:['DESARROLLO','Entrena con intención.'],matches:['COMPETICIÓN','Cada partido cuenta.'],shots:['ANÁLISIS DE TIRO','Encuentra tu zona.'],teams:['GESTIÓN DE EQUIPO','Jueguen como uno.'],goals:['PROGRESO','Convierte metas en récords.'],tools:['CANCHA','Todo listo para jugar.'],calendar:['ORGANIZACIÓN','Planifica tu temporada.'],tactics:['ESTRATEGIA','Diseña la próxima jugada.'],data:['TU INFORMACIÓN','Tus datos, bajo tu control.'],academy:['DESARROLLO TÉCNICO','Entrena como los mejores.'],wellness:['RECUPERACIÓN','Cuida tu cuerpo.'],career:['IDENTIDAD DEPORTIVA','Construye tu legado.'],competition:['COMPETICIÓN','Que empiece el torneo.'],courts:['EXPLORACIÓN','Encuentra tu próxima cancha.'],coach:['ANÁLISIS','Entrena con inteligencia.'],community:['COMUNIDAD','Comparte tu progreso.'],arcade:['COURT ELITE ARCADE','Demuestra tu puntería.'],players:['GESTIÓN DE PLANTILLA','Conoce a tu equipo.'],online:['COMPETICIÓN ONLINE','Conecta con otros jugadores.']};document.getElementById('eyebrow').textContent=names[id][0];document.getElementById('pageTitle').textContent=names[id][1];if(id==='shots')drawShots();if(id==='dashboard')drawChart();if(id==='academy')renderAcademy();if(id==='wellness')renderWellness();if(id==='career')renderCareer();if(id==='competition')renderTournaments();if(id==='courts')renderCourts();if(id==='coach')renderCoach();if(id==='community')renderCommunity();if(id==='arcade'){initArcade();initCourt3D()}if(id==='players')renderRoster();if(id==='online')loadOnlineIdentity()}
+document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)navTo(b.dataset.page)});
+document.getElementById('mobileDock')?.addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)navTo(b.dataset.page)});
+const morePages=[['profile','◉','Mi perfil'],['matches','🏆','Partidos'],['teams','👥','Equipos'],['goals','🎯','Objetivos'],['academy','🎓','Academia'],['wellness','💧','Bienestar'],['tools','⏱','Herramientas'],['calendar','▦','Calendario'],['tactics','✎','Pizarra táctica'],['career','⭐','Mi carrera'],['competition','🏆','Torneos'],['courts','📍','Canchas'],['coach','🧠','Coach inteligente'],['community','👥','Comunidad'],['players','🧑‍🤝‍🧑','Jugadores'],['online','🌐','Competir online'],['data','☁','Datos y respaldo']];
+const moreGrid=document.getElementById('moreNavGrid');if(moreGrid)moreGrid.innerHTML=morePages.map(([id,ico,label])=>`<button type="button" data-more-page="${id}"><span>${ico}</span>${label}</button>`).join('');
+function closeMoreMenu(){document.getElementById('moreNavSheet')?.classList.remove('open');document.getElementById('moreNavBackdrop')?.classList.remove('open');document.getElementById('moreNavButton')?.setAttribute('aria-expanded','false')}
+function openMoreMenu(){document.getElementById('moreNavSheet')?.classList.add('open');document.getElementById('moreNavBackdrop')?.classList.add('open');document.getElementById('moreNavButton')?.setAttribute('aria-expanded','true');document.getElementById('closeMoreNav')?.focus()}
+document.getElementById('moreNavButton')?.addEventListener('click',openMoreMenu);document.getElementById('closeMoreNav')?.addEventListener('click',closeMoreMenu);document.getElementById('moreNavBackdrop')?.addEventListener('click',closeMoreMenu);moreGrid?.addEventListener('click',e=>{const b=e.target.closest('[data-more-page]');if(b)navTo(b.dataset.morePage)});
+
+document.addEventListener('click',e=>{let b=e.target.closest('[data-go]');if(b)navTo(b.dataset.go)});
+
+let calendarMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1),selectedToken=null,moveMode=false,movePoints=[],tacticTokens=[];
+function renderCalendar(){let y=calendarMonth.getFullYear(),m=calendarMonth.getMonth();document.getElementById('monthLabel').textContent=calendarMonth.toLocaleDateString('es-NI',{month:'long',year:'numeric'});let first=new Date(y,m,1),start=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),html=['L','M','M','J','V','S','D'].map(d=>`<div class="muted small" style="text-align:center">${d}</div>`).join('');for(let i=0;i<start;i++)html+='<div></div>';for(let d=1;d<=days;d++){let date=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,ev=db.events.filter(x=>x.date===date),isToday=date===today();html+=`<div class="cal-day ${isToday?'today':''}"><strong>${d}</strong>${ev.slice(0,2).map(x=>`<small>${esc(x.title)}</small>`).join('')}${ev.length>2?`<small>+${ev.length-2} más</small>`:''}</div>`}document.getElementById('calendarGrid').innerHTML=html;let upcoming=[...db.events].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).filter(x=>x.date>=today());document.getElementById('eventList').innerHTML=upcoming.length?upcoming.slice(0,8).map(x=>`<div class="item"><div><strong>${esc(x.title)}</strong><span class="muted small">${fmtDate(x.date)} ${x.time?'· '+esc(x.time):''} · ${esc(x.type)}<br>${esc(x.notes||'')}</span></div><button class="btn danger sm" data-del-event="${x.id}">×</button></div>`).join(''):'<div class="empty">No hay eventos próximos.</div>'}
+document.getElementById('eventForm').addEventListener('submit',e=>{e.preventDefault();let f=e.target;db.events.push({id:uid(),title:val(f,'title'),date:val(f,'date'),time:val(f,'time'),type:val(f,'type'),notes:val(f,'notes')});f.reset();f.elements.date.value=today();save();toast('Evento añadido al calendario.')});
+document.getElementById('eventList').addEventListener('click',e=>{let b=e.target.closest('[data-del-event]');if(b){db.events=db.events.filter(x=>x.id!==b.dataset.delEvent);save()}});
+document.getElementById('prevMonth').onclick=()=>{calendarMonth.setMonth(calendarMonth.getMonth()-1);renderCalendar()};document.getElementById('nextMonth').onclick=()=>{calendarMonth.setMonth(calendarMonth.getMonth()+1);renderCalendar()};
+function renderPlays(){document.getElementById('playList').innerHTML=db.plays.length?db.plays.map(x=>`<div class="item"><div><strong>${esc(x.name)}</strong><span class="muted small">${esc(x.description||'Sin descripción')}</span></div><button class="btn danger sm" data-del-play="${x.id}">×</button></div>`).join(''):'<div class="empty">Guarda aquí las jugadas de tu equipo.</div>'}
+document.getElementById('playForm').addEventListener('submit',e=>{e.preventDefault();let f=e.target;db.plays.unshift({id:uid(),name:val(f,'name'),description:val(f,'description')});f.reset();save();toast('Jugada guardada en tu playbook.')});
+document.getElementById('playList').addEventListener('click',e=>{let b=e.target.closest('[data-del-play]');if(b){db.plays=db.plays.filter(x=>x.id!==b.dataset.delPlay);save()}});
+function renderTokens(){let g=document.getElementById('tacticTokens');if(!g)return;g.innerHTML=tacticTokens.map(t=>`<g class="player-token" data-token="${t.id}"><circle cx="${t.x}" cy="${t.y}" r="16" fill="${t.kind==='A'?'#ff7628':'#287bc7'}" stroke="#fff" stroke-width="2"/><text x="${t.x}" y="${t.y+5}" text-anchor="middle" fill="white" font-size="13" font-weight="800">${t.label}</text></g>`).join('')}
+function addToken(kind){let n=tacticTokens.filter(t=>t.kind===kind).length+1;tacticTokens.push({id:uid(),kind,label:kind+n,x:kind==='A'?145+Math.random()*90:370+Math.random()*90,y:75+Math.random()*240});renderTokens()}
+document.getElementById('addOffense').onclick=()=>addToken('A');document.getElementById('addDefense').onclick=()=>addToken('D');document.getElementById('clearBoard').onclick=()=>{tacticTokens=[];movePoints=[];document.getElementById('tacticArrows').innerHTML='';renderTokens()};
+document.getElementById('drawMove').onclick=()=>{moveMode=true;toast('Toca puntos de la cancha para dibujar el recorrido.')};document.getElementById('finishMove').onclick=()=>{moveMode=false;movePoints=[]};
+const board=document.getElementById('tacticBoard');let dragToken=null;
+board.addEventListener('pointerdown',e=>{let g=e.target.closest('[data-token]');if(g){dragToken=g.dataset.token;board.setPointerCapture(e.pointerId)}else if(moveMode){let p=boardPoint(e);movePoints.push(p);let arrows=document.getElementById('tacticArrows');if(movePoints.length>1){let a=movePoints[movePoints.length-2],b=movePoints[movePoints.length-1];arrows.innerHTML+=`<path d="M${a.x} ${a.y} L${b.x} ${b.y}" stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="7 5" marker-end="url(#arrowHead)"/>`}else arrows.innerHTML='<defs><marker id="arrowHead" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0 L0 6 L6 3 z" fill="#fff"/></marker></defs>'}});
+function boardPoint(e){let r=board.getBoundingClientRect();return{x:Math.round((e.clientX-r.left)/r.width*600),y:Math.round((e.clientY-r.top)/r.height*390)}}
+board.addEventListener('pointermove',e=>{if(!dragToken)return;let p=boardPoint(e),t=tacticTokens.find(x=>x.id===dragToken);if(t){t.x=Math.max(20,Math.min(580,p.x));t.y=Math.max(20,Math.min(370,p.y));renderTokens()}});
+board.addEventListener('pointerup',()=>dragToken=null);board.addEventListener('pointercancel',()=>dragToken=null);
+
+const drills=[
+ {id:'handle',icon:'🏀',name:'Control de balón',time:'12 min',level:'Todos',desc:'3 rondas: crossover, entre piernas y detrás de la espalda. 30 segundos por movimiento.',type:'Manejo de balón'},
+ {id:'form',icon:'🎯',name:'Mecánica de tiro',time:'15 min',level:'Principiante',desc:'Empieza cerca del aro. 5 series de 10 tiros cuidando equilibrio, codo y seguimiento.',type:'Tiro'},
+ {id:'spot',icon:'🔥',name:'Tiro por estaciones',time:'20 min',level:'Intermedio',desc:'Elige 5 posiciones. Anota 5 tiros desde cada punto y registra aciertos.',type:'Tiro'},
+ {id:'defense',icon:'🛡️',name:'Desplazamiento defensivo',time:'10 min',level:'Todos',desc:'4 rondas de desplazamientos laterales de 20 segundos. Mantén postura baja.',type:'Defensa'},
+ {id:'finish',icon:'⚡',name:'Finalizaciones',time:'15 min',level:'Intermedio',desc:'Alterna bandeja derecha, izquierda y finalización con contacto. 5 repeticiones por lado.',type:'Entrenamiento completo'},
+ {id:'conditioning',icon:'💨',name:'Acondicionamiento',time:'18 min',level:'Avanzado',desc:'6 intervalos: sprint corto, cambio de dirección y recuperación caminando.',type:'Condición física'}
+];
+function renderAcademy(){
+ const grid=document.getElementById('drillGrid');if(!grid)return;
+ grid.innerHTML=drills.map(d=>`<article class="drill"><div class="drilltop"><span class="drillicon">${d.icon}</span><span class="pill">${d.time}</span></div><h3>${d.name}</h3><p>${d.desc}</p><div class="actions"><span class="muted small">${d.level}</span><button class="btn sm" data-use-drill="${d.id}">Usar rutina</button></div></article>`).join('');
+ const earned=getAchievements();
+ document.getElementById('achievementList').innerHTML=earned.map(a=>`<div class="achievement ${a.ok?'':'locked'}"><div class="medal">${a.icon}</div><div><strong>${a.title}</strong><div class="muted small">${a.desc}</div></div><span class="pill">${a.ok?'DESBLOQUEADO':'BLOQUEADO'}</span></div>`).join('');
+}
+function getAchievements(){
+ const wins=db.matches.filter(m=>m.points>m.oppScore).length,minutes=db.trainings.reduce((s,t)=>s+(Number(t.duration)||0),0),shots=db.shots.length,goals=db.goals.filter(g=>g.done).length;
+ return [
+  {icon:'👟',title:'Primer paso',desc:'Registra tu primer entrenamiento.',ok:db.trainings.length>=1},
+  {icon:'🏆',title:'Sabor a victoria',desc:'Consigue tu primera victoria registrada.',ok:wins>=1},
+  {icon:'🎯',title:'Francotirador',desc:'Registra 50 lanzamientos en el mapa de tiro.',ok:shots>=50},
+  {icon:'⏱️',title:'Trabajo duro',desc:'Acumula 300 minutos de entrenamiento.',ok:minutes>=300},
+  {icon:'🚀',title:'Imparable',desc:'Completa 3 objetivos personales.',ok:goals>=3},
+  {icon:'📋',title:'Coach mode',desc:'Guarda tu primera jugada táctica.',ok:db.plays.length>=1}
+ ];
+}
+document.getElementById('drillGrid').addEventListener('click',e=>{
+ const b=e.target.closest('[data-use-drill]');if(!b)return;const d=drills.find(x=>x.id===b.dataset.useDrill);if(!d)return;
+ navTo('training');const f=document.getElementById('trainingForm');f.elements.type.value=d.type;f.elements.notes.value=`${d.name} (${d.time}) — ${d.desc}`;f.elements.duration.value=parseInt(d.time);toast('Rutina cargada. Registra la sesión al terminar.');
+});
+let selectedMood='Media';
+function todayWellness(){return db.wellness.find(x=>x.date===today())||{date:today(),water:0,sleep:'',mood:'Media',fatigue:0,notes:''}}
+function renderWellness(){
+ const w=todayWellness(),count=Math.max(0,Math.min(8,Number(w.water)||0));
+ document.getElementById('waterCount').textContent=`${count} / 8`;
+ document.getElementById('waterTrack').innerHTML=Array.from({length:8},(_,i)=>`<button type="button" class="waterdrop ${i<count?'filled':''}" aria-label="Vaso ${i+1}" data-water="${i+1}">${i<count?'💧':'＋'}</button>`).join('');
+ document.getElementById('wellnessDateLabel').textContent=fmtDate(today()).toUpperCase();
+ const f=document.getElementById('wellnessForm');f.elements.sleep.value=w.sleep??'';f.elements.mood.value=w.mood||'Media';f.elements.fatigue.value=w.fatigue??0;f.elements.notes.value=w.notes||'';selectedMood=w.mood||'Media';
+ document.querySelectorAll('[data-mood]').forEach(b=>b.classList.toggle('selected',b.dataset.mood===selectedMood));
+ const hist=[...db.wellness].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10);
+ document.getElementById('wellnessHistory').innerHTML=hist.length?hist.map(x=>`<div class="item"><div><strong>${fmtDate(x.date)}</strong><span class="muted small">${x.sleep||'—'} h sueño · Energía ${esc(x.mood||'—')} · Fatiga ${Number(x.fatigue)||0}/10 · Agua ${Number(x.water)||0}/8</span>${x.notes?`<div class="muted small">${esc(x.notes)}</div>`:''}</div></div>`).join(''):'<div class="empty">Todavía no tienes registros. Completa tu primer check-in.</div>';
+}
+document.getElementById('waterTrack').addEventListener('click',e=>{const b=e.target.closest('[data-water]');if(!b)return;let w=todayWellness();w.water=Number(b.dataset.water);const i=db.wellness.findIndex(x=>x.date===today());if(i>=0)db.wellness[i]=w;else db.wellness.push(w);save()});
+document.getElementById('waterPlus').onclick=()=>{let w=todayWellness();w.water=Math.min(8,(Number(w.water)||0)+1);let i=db.wellness.findIndex(x=>x.date===today());if(i>=0)db.wellness[i]=w;else db.wellness.push(w);save()};
+document.getElementById('waterMinus').onclick=()=>{let w=todayWellness();w.water=Math.max(0,(Number(w.water)||0)-1);let i=db.wellness.findIndex(x=>x.date===today());if(i>=0)db.wellness[i]=w;else db.wellness.push(w);save()};
+document.getElementById('waterReset').onclick=()=>{let w=todayWellness();w.water=0;let i=db.wellness.findIndex(x=>x.date===today());if(i>=0)db.wellness[i]=w;else db.wellness.push(w);save()};
+document.getElementById('moodChoices').addEventListener('click',e=>{const b=e.target.closest('[data-mood]');if(!b)return;selectedMood=b.dataset.mood;document.querySelectorAll('[data-mood]').forEach(x=>x.classList.toggle('selected',x===b));document.querySelector('#wellnessForm [name=mood]').value=selectedMood});
+document.getElementById('wellnessForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target,w=todayWellness();w.sleep=val(f,'sleep');w.mood=val(f,'mood');w.fatigue=num(f,'fatigue');w.notes=val(f,'notes');const i=db.wellness.findIndex(x=>x.date===today());if(i>=0)db.wellness[i]=w;else db.wellness.push(w);save();toast('Check-in de bienestar guardado.')});
+function renderSeason(){
+ const minutes=db.trainings.reduce((s,t)=>s+(Number(t.duration)||0),0),wins=db.matches.filter(m=>m.points>m.oppScore).length;
+ const xp=db.trainings.length*35+db.matches.length*50+db.shots.length*2+db.goals.filter(g=>g.done).length*80+db.plays.length*25;
+ const levels=[['ROOKIE',0],['PROSPECT',250],['STARTER',600],['ALL-STAR',1100],['MVP',1800],['LEGEND',2800]];
+ let idx=0;for(let i=0;i<levels.length;i++)if(xp>=levels[i][1])idx=i;
+ const next=levels[Math.min(idx+1,levels.length-1)],base=levels[idx][1],pct=idx===levels.length-1?100:Math.min(100,Math.round((xp-base)/(next[1]-base)*100));
+ const rank=document.getElementById('seasonRank');if(!rank)return;
+ rank.textContent=levels[idx][0];document.getElementById('seasonXp').textContent=`${xp} XP · ${idx===levels.length-1?'Has alcanzado el nivel máximo.':`${next[1]-xp} XP para ${next[0]}.`}`;
+ document.getElementById('rankProgress').textContent=pct+'%';document.getElementById('rankBar').style.width=pct+'%';document.getElementById('dashMinutes').textContent=minutes;document.getElementById('dashWins').textContent=wins;
+ const days=new Set(db.trainings.map(t=>t.date));let streak=0,d=new Date();while(days.has(d.toISOString().slice(0,10))){streak++;d.setDate(d.getDate()-1)}document.getElementById('dashStreak').textContent=streak;
+ const earned=getAchievements().filter(a=>a.ok);document.getElementById('dashboardBadges').innerHTML=earned.length?earned.slice(0,3).map(a=>`<div class="achievement"><div class="medal">${a.icon}</div><div><strong>${a.title}</strong><div class="muted small">${a.desc}</div></div></div>`).join(''):'<div class="empty">Tus primeras insignias te esperan. Registra actividad para desbloquearlas.</div>';
+}
+
+// Compatibilidad de arranque: estos paneles se mencionan en la navegación de 7.1,
+// pero sus renderizadores no estaban incluidos en el archivo entregado.
+// Definirlos evita que un ReferenceError detenga el inicio y deje la pantalla splash fija.
+function renderCareer(){const el=document.getElementById('careerContent');if(el&&!el.dataset.ready){el.textContent='Tu carrera se construye con tus partidos y entrenamientos registrados.';el.dataset.ready='1'}}
+function renderTournaments(){const el=document.getElementById('tournamentList');if(el&&!el.dataset.ready){el.innerHTML='<div class="empty">Crea un torneo para comenzar a registrar competencias.</div>';el.dataset.ready='1'}}
+function renderCourts(){const el=document.getElementById('courtsList');if(el&&!el.dataset.ready){el.innerHTML='<div class="empty">Guarda aquí tus canchas favoritas.</div>';el.dataset.ready='1'}}
+function renderCoach(){const el=document.getElementById('coachContent');if(el&&!el.dataset.ready){el.textContent='Registra entrenamientos y partidos para recibir recomendaciones basadas en tu actividad.';el.dataset.ready='1'}}
+function renderCommunity(){const el=document.getElementById('communityContent');if(el&&!el.dataset.ready){el.textContent='Tu actividad y desafíos personales aparecerán aquí.';el.dataset.ready='1'}}
+
+function renderAll(){renderDashboard();renderProfile();renderTraining();renderMatches();renderShots();renderTeams();renderGoals();renderCalendar();renderPlays();renderAcademy();renderWellness();renderSeason();renderCareer();renderTournaments();renderCourts();renderCoach();renderCommunity();renderRoster();renderRewards()}
+
+function renderDashboard(){
+ let pts=db.matches.reduce((a,m)=>a+m.points,0),wins=db.matches.filter(m=>m.points>m.oppScore).length,loss=db.matches.filter(m=>m.points<m.oppScore).length;
+ let made=db.matches.reduce((a,m)=>a+(Number(m.fgm)||0),0),att=db.matches.reduce((a,m)=>a+(Number(m.fga)||0),0),tpMade=db.matches.reduce((a,m)=>a+(Number(m.tpm)||0),0),tpAtt=db.matches.reduce((a,m)=>a+(Number(m.tpa)||0),0),ftMade=db.matches.reduce((a,m)=>a+(Number(m.ftm)||0),0),ftAtt=db.matches.reduce((a,m)=>a+(Number(m.fta)||0),0),shotMade=db.shots.filter(s=>s.made).length,shotPct=db.shots.length?Math.round(shotMade/db.shots.length*100):0;
+ const pct=(a,b)=>b?(a/b*100).toFixed(1)+'%':'—';
+ const setText=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value};
+ setText('dashFgPct',pct(made,att));setText('dashFgLine',att?`${made} / ${att} lanzamientos`:'Registra intentos en partidos');
+ setText('dashTpPct',pct(tpMade,tpAtt));setText('dashTpLine',tpAtt?`${tpMade} / ${tpAtt} triples`:'Registra triples');
+ setText('dashFtPct',pct(ftMade,ftAtt));setText('dashFtLine',ftAtt?`${ftMade} / ${ftAtt} libres`:'Registra tiros libres');
+ setText('dashPpg',db.matches.length?(pts/db.matches.length).toFixed(1):'0.0');
+ document.getElementById('sPoints').textContent=pts;document.getElementById('sMatches').textContent=db.matches.length;document.getElementById('sRecord').textContent=`${wins} victorias · ${loss} derrotas`;document.getElementById('sTraining').textContent=db.trainings.length;document.getElementById('sPct').textContent=(att?Math.round(made/att*100):shotPct)+'%';document.getElementById('sShots').textContent=att?`${made}/${att} tiros de campo`:`${db.shots.length} tiros registrados`;
+ let recent=[...db.matches].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);document.getElementById('recentMatches').innerHTML=recent.length?recent.map(m=>`<div class="item"><div><strong>vs. ${esc(m.opponent)}</strong><span class="muted small">${fmtDate(m.date)} · ${m.points} pts</span></div><span class="pill">${m.points>m.oppScore?'VICTORIA':m.points<m.oppScore?'DERROTA':'EMPATE'} ${m.points}-${m.oppScore}</span></div>`).join(''):'<div class="empty">Todavía no hay partidos registrados.</div>';
+ let weekStart=new Date();weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));weekStart.setHours(0,0,0,0);let count=db.trainings.filter(t=>new Date(t.date+'T12:00:00')>=weekStart).length;document.getElementById('weekCount').textContent=`${count} / 4`;document.getElementById('weekBar').style.width=Math.min(100,count/4*100)+'%';document.getElementById('weekProgress').innerHTML=`<div class="statvalue">${Math.round(count/4*100)}%</div><div class="muted small">Constancia semanal</div>`;
+ let g=db.goals.find(g=>!g.done);document.getElementById('nextGoal').innerHTML=g?`<strong>${esc(g.title)}</strong><div class="progressrow"><span>${g.progress||0} / ${g.target} ${esc(g.unit)}</span><strong>${Math.min(100,Math.round((g.progress||0)/g.target*100))}%</strong></div><div class="bar"><span style="width:${Math.min(100,(g.progress||0)/g.target*100)}%"></span></div>`:'<div class="empty">Crea un objetivo para mantener tu motivación.</div>';drawChart()
+}
+function drawChart(){let c=document.getElementById('performanceChart');if(!c)return;let ctx=c.getContext('2d'),w=c.width=c.clientWidth*devicePixelRatio,h=c.height=220*devicePixelRatio;ctx.clearRect(0,0,w,h);let arr=[...db.matches].sort((a,b)=>a.date.localeCompare(b.date)).slice(-8);ctx.strokeStyle='#303640';ctx.lineWidth=1;for(let i=1;i<4;i++){let y=h*i/4;ctx.beginPath();ctx.moveTo(25,y);ctx.lineTo(w-10,y);ctx.stroke()}if(!arr.length){ctx.fillStyle='#9ba2ad';ctx.font=`${13*devicePixelRatio}px sans-serif`;ctx.fillText('Registra partidos para ver tu evolución',20,h/2);return}let max=Math.max(10,...arr.map(m=>m.points));ctx.beginPath();arr.forEach((m,i)=>{let x=30+i*(w-60)/Math.max(1,arr.length-1),y=h-30-m.points/max*(h-65);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.strokeStyle='#ff8a45';ctx.lineWidth=3*devicePixelRatio;ctx.stroke();arr.forEach((m,i)=>{let x=30+i*(w-60)/Math.max(1,arr.length-1),y=h-30-m.points/max*(h-65);ctx.fillStyle='#ff8a45';ctx.beginPath();ctx.arc(x,y,4*devicePixelRatio,0,Math.PI*2);ctx.fill();ctx.fillStyle='#aeb4be';ctx.font=`${10*devicePixelRatio}px sans-serif`;ctx.fillText(m.points,x-5,y-12)})}
+function renderProfile(){let f=document.getElementById('profileForm');Object.entries(db.profile).forEach(([k,v])=>{if(f.elements[k])f.elements[k].value=v});let p=db.profile;document.getElementById('avatar').textContent=(p.name||'CE').split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();document.getElementById('profileSummary').innerHTML=`<div class="statvalue">${esc(p.name||'Jugador')}</div><div class="muted">${esc(p.position||'Posición por definir')} · #${esc(p.number||'—')}</div><div class="list" style="margin-top:18px"><div class="item"><span class="muted">Altura</span><strong>${p.height?esc(p.height)+' cm':'—'}</strong></div><div class="item"><span class="muted">Peso</span><strong>${p.weight?esc(p.weight)+' kg':'—'}</strong></div><div class="item"><span class="muted">Edad</span><strong>${esc(p.age||'—')}</strong></div><div class="item"><span class="muted">Equipo</span><strong>${esc(p.team||'Sin equipo')}</strong></div><div class="item"><span class="muted">Ciudad</span><strong>${esc(p.city||'—')}</strong></div></div><p class="muted small">${esc(p.bio||'Añade una descripción de tu estilo de juego.')}</p>`}
+document.getElementById('profileForm').addEventListener('submit',e=>{e.preventDefault();let f=e.target;db.profile={};['name','position','height','weight','age','number','team','city','bio'].forEach(k=>db.profile[k]=val(f,k));save();toast('Perfil actualizado.')});
+document.getElementById('trainingForm').addEventListener('submit',e=>{e.preventDefault();let f=e.target;db.trainings.unshift({id:uid(),type:val(f,'type'),date:val(f,'date'),duration:num(f,'duration'),intensity:val(f,'intensity'),notes:val(f,'notes')});f.reset();f.elements.date.value=today();save();toast('Entrenamiento guardado.')});
+const routines=[['Tiro y precisión','Tiro','Calentamiento 5 min · 5 zonas × 10 tiros · 20 tiros libres'],['Manejo de balón','Manejo de balón','Bote bajo/alto · cambios de mano · entre piernas · 3 rondas'],['Defensa activa','Defensa','Desplazamientos laterales · close-outs · reacción · 4 rondas'],['Explosividad','Velocidad y salto','Saltos controlados · aceleraciones · frenadas · recuperación']];
+function renderTraining(){document.getElementById('routines').innerHTML=routines.map(r=>`<div class="item"><div><strong>${r[0]}</strong><span class="muted small">${r[2]}</span></div><button class="btn ghost sm" data-routine="${r[1]}">Usar</button></div>`).join('');document.getElementById('trainingTotal').textContent=db.trainings.length+' sesiones';document.getElementById('trainingList').innerHTML=db.trainings.length?db.trainings.map(t=>`<div class="item"><div><strong>${esc(t.type)} · ${t.duration} min</strong><span class="muted small">${fmtDate(t.date)} · ${esc(t.intensity)}${t.notes?' · '+esc(t.notes):''}</span></div><button class="btn danger sm" data-del-training="${t.id}">Eliminar</button></div>`).join(''):'<div class="empty">Tus entrenamientos aparecerán aquí.</div>'}
+document.getElementById('routines').addEventListener('click',e=>{let b=e.target.closest('[data-routine]');if(b){let f=document.getElementById('trainingForm');f.elements.type.value=b.dataset.routine;f.elements.date.value=today();toast('Rutina seleccionada. Completa el registro.')}});
+document.getElementById('trainingList').addEventListener('click',e=>{let b=e.target.closest('[data-del-training]');if(b&&confirm('¿Eliminar este entrenamiento?')){db.trainings=db.trainings.filter(t=>t.id!==b.dataset.delTraining);save()}});
+document.getElementById('matchForm').addEventListener('submit',e=>{e.preventDefault();let f=e.target;let m={id:uid(),opponent:val(f,'opponent'),date:val(f,'date'),team:val(f,'team'),competition:val(f,'competition')};['points','rebounds','assists','steals','blocks','turnovers','fgm','fga','tpm','tpa','ftm','fta','oppScore'].forEach(k=>m[k]=num(f,k));if(m.fgm>m.fga||m.tpm>m.tpa||m.ftm>m.fta){toast('Revisa los tiros anotados e intentados.');return}db.matches.unshift(m);f.reset();f.elements.date.value=today();save();toast('Partido registrado.')});
+function renderMatches(){let n=db.matches.length,tot=k=>db.matches.reduce((a,m)=>a+m[k],0);document.getElementById('averages').innerHTML=n?['points','rebounds','assists','steals','blocks'].map((k,i)=>`<div class="item"><span class="muted">${['Puntos','Rebotes','Asistencias','Robos','Tapones'][i]}</span><strong>${(tot(k)/n).toFixed(1)}</strong></div>`).join(''):'<div class="empty">Sin estadísticas todavía.</div>';let w=db.matches.filter(m=>m.points>m.oppScore).length,l=db.matches.filter(m=>m.points<m.oppScore).length;document.getElementById('record').textContent=`${w} - ${l}`;document.getElementById('matchTotal').textContent=n+' partidos';document.getElementById('matchList').innerHTML=n?`<div style="overflow:auto"><table><thead><tr><th>Fecha</th><th>Rival</th><th>Resultado</th><th>PTS</th><th>REB</th><th>AST</th><th></th></tr></thead><tbody>${db.matches.map(m=>`<tr><td>${fmtDate(m.date)}</td><td>${esc(m.opponent)}</td><td>${m.points}-${m.oppScore}</td><td>${m.points}</td><td>${m.rebounds}</td><td>${m.assists}</td><td><button class="btn danger sm" data-del-match="${m.id}">×</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Registra tu primer partido para comenzar tu historial.</div>'}
+document.getElementById('matchList').addEventListener('click',e=>{let b=e.target.closest('[data-del-match]');if(b&&confirm('¿Eliminar este partido?')){db.matches=db.matches.filter(m=>m.id!==b.dataset.delMatch);save()}});
+function renderShots(){let made=db.shots.filter(s=>s.made).length;document.getElementById('shotPct').textContent=db.shots.length?Math.round(made/db.shots.length*100)+'%':'0%';document.getElementById('shotCount').textContent=`${made} encestados · ${db.shots.length-made} fallados · ${db.shots.length} intentos`;let zones={Cerca:0,Media:0,Triple:0};db.shots.forEach(s=>zones[s.zone]++);document.getElementById('zoneStats').innerHTML=Object.entries(zones).map(([k,v])=>`<div class="progressrow"><span>${k}</span><strong>${v} tiros</strong></div>`).join('');drawShots()}
+function drawShots(){let g=document.getElementById('shotDots');if(!g)return;g.innerHTML=db.shots.map(s=>`<circle cx="${s.x}" cy="${s.y}" r="6" fill="${s.made?'#50d890':'#ff5f68'}" stroke="#fff" stroke-width="1.5"><title>${s.made?'Encestado':'Fallado'} · ${s.zone}</title></circle>`).join('')}
+document.getElementById('court').addEventListener('click',e=>{let r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*500,y=(e.clientY-r.top)/r.height*300;pendingShot={x:Math.round(x),y:Math.round(y),zone:x<105?'Cerca':x<205?'Media':'Triple'};document.getElementById('shotHint').textContent=`Punto seleccionado: ${pendingShot.zone}. Ahora marca el resultado.`});
+function addShot(made){if(!pendingShot){toast('Primero toca un punto de la cancha.');return}db.shots.push({...pendingShot,made,id:uid(),date:today()});pendingShot=null;save();document.getElementById('shotHint').textContent='Toca la cancha para registrar otro tiro.'}
+document.getElementById('madeShot').onclick=()=>addShot(true);document.getElementById('missShot').onclick=()=>addShot(false);document.getElementById('undoShot').onclick=()=>{db.shots.pop();save();toast('Último tiro deshecho.')};document.getElementById('clearShots').onclick=()=>{if(confirm('¿Borrar todos los lanzamientos?')){db.shots=[];save()}};
+document.getElementById('teamForm').addEventListener('submit',e=>{e.preventDefault();let f=e.target;db.teams.push({id:uid(),name:val(f,'name'),coach:val(f,'coach'),league:val(f,'league'),members:[]});f.reset();save();toast('Equipo creado.')});
+function renderTeams(){document.getElementById('teamList').innerHTML=db.teams.length?db.teams.map(t=>`<div class="item"><div><strong>${esc(t.name)}</strong><span class="muted small">${esc(t.coach||'Sin entrenador')} · ${esc(t.league||'Sin liga')} · ${(t.members||[]).length} jugadores</span></div><button class="btn danger sm" data-del-team="${t.id}">Eliminar</button></div>`).join(''):'<div class="empty">Todavía no has creado equipos.</div>'}
+document.getElementById('teamList').addEventListener('click',e=>{let b=e.target.closest('[data-del-team]');if(b&&confirm('¿Eliminar este equipo?')){db.teams=db.teams.filter(t=>t.id!==b.dataset.delTeam);save()}});
+document.getElementById('goalForm').addEventListener('submit',e=>{e.preventDefault();let f=e.target;db.goals.push({id:uid(),title:val(f,'title'),target:num(f,'target'),unit:val(f,'unit'),due:val(f,'due'),progress:0,done:false});f.reset();save();toast('Objetivo añadido.')});
+function renderGoals(){document.getElementById('goalList').innerHTML=db.goals.length?db.goals.map(g=>`<div class="item" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><strong>${esc(g.title)}</strong><button class="btn danger sm" data-del-goal="${g.id}">×</button></div><div class="progressrow"><span>${g.progress}/${g.target} ${esc(g.unit)} · ${g.due?fmtDate(g.due):'Sin fecha límite'}</span><strong>${g.done?'COMPLETADO':Math.min(100,Math.round(g.progress/g.target*100))+'%'}</strong></div><div class="bar"><span style="width:${g.done?100:Math.min(100,g.progress/g.target*100)}%"></span></div><div class="actions" style="margin-top:9px"><button class="btn secondary sm" data-goal-step="${g.id}">+1 progreso</button><button class="btn ghost sm" data-goal-done="${g.id}">${g.done?'Reabrir':'Completar'}</button></div></div>`).join(''):'<div class="empty">Añade objetivos que puedas medir.</div>'}
+document.getElementById('goalList').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let g=db.goals.find(x=>x.id===b.dataset.goalStep||x.id===b.dataset.goalDone||x.id===b.dataset.delGoal);if(!g)return;if(b.dataset.goalStep){g.progress=Math.min(g.target,g.progress+1);if(g.progress>=g.target)g.done=true}else if(b.dataset.goalDone){g.done=!g.done;if(g.done)g.progress=g.target;else g.progress=Math.min(g.progress,g.target-1)}else if(b.dataset.delGoal){if(!confirm('¿Eliminar objetivo?'))return;db.goals=db.goals.filter(x=>x.id!==g.id)}save()});
+function updateScore(){document.getElementById('homeScore').textContent=score.home;document.getElementById('awayScore').textContent=score.away;document.getElementById('homeName').textContent=document.getElementById('homeInput').value||'LOCAL';document.getElementById('awayName').textContent=document.getElementById('awayInput').value||'VISITANTE'}
+document.querySelectorAll('[data-score]').forEach(b=>b.onclick=()=>{let [t,n]=b.dataset.score.split(':');score[t]+=Number(n);updateScore()});document.getElementById('homeInput').oninput=updateScore;document.getElementById('awayInput').oninput=updateScore;document.getElementById('resetScore').onclick=()=>{score={home:0,away:0};updateScore()};document.getElementById('undoScore').onclick=()=>{score.home=Math.max(0,score.home-1);score.away=Math.max(0,score.away-1);updateScore()};
+function showClock(){let m=Math.floor(seconds/60),s=seconds%60;document.getElementById('clock').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+document.getElementById('periodLength').onchange=()=>{seconds=Math.max(1,Number(document.getElementById('periodLength').value))*60;showClock()};document.getElementById('startClock').onclick=()=>{if(clockTimer)return;clockTimer=setInterval(()=>{if(seconds>0){seconds--;showClock()}else{clearInterval(clockTimer);clockTimer=null;document.getElementById('clockStatus').textContent='¡Periodo terminado!'}},1000);document.getElementById('clockStatus').textContent='Cronómetro en marcha.'};document.getElementById('pauseClock').onclick=()=>{clearInterval(clockTimer);clockTimer=null;document.getElementById('clockStatus').textContent='Cronómetro pausado.'};document.getElementById('resetClock').onclick=()=>{clearInterval(clockTimer);clockTimer=null;seconds=Math.max(1,Number(document.getElementById('periodLength').value))*60;showClock();document.getElementById('clockStatus').textContent='Reloj reiniciado.'};
+function haversine(a,b){let R=6371000,toRad=x=>x*Math.PI/180,d1=toRad(b.latitude-a.latitude),d2=toRad(b.longitude-a.longitude),x=Math.sin(d1/2)**2+Math.cos(toRad(a.latitude))*Math.cos(toRad(b.latitude))*Math.sin(d2/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+document.getElementById('gpsStart').onclick=()=>{if(!navigator.geolocation){toast('Este dispositivo no admite geolocalización.');return}if(gpsWatch!==null)return;gpsMeters=0;gpsPoints=0;gpsLast=null;gpsStartTime=Date.now();document.getElementById('gpsStatus').textContent='Buscando señal GPS...';gpsWatch=navigator.geolocation.watchPosition(pos=>{let c=pos.coords;if(gpsLast){let d=haversine(gpsLast,c);if(d<100&&c.accuracy<60)gpsMeters+=d}gpsLast=c;gpsPoints++;document.getElementById('gpsDistance').textContent=(gpsMeters/1000).toFixed(2)+' km';document.getElementById('gpsStatus').textContent='GPS activo · precisión '+Math.round(c.accuracy)+' m';document.getElementById('gpsInfo').textContent=`Puntos GPS: ${gpsPoints} · Velocidad: ${(c.speed||0).toFixed(1)} m/s · Altitud: ${c.altitude?Math.round(c.altitude)+' m':'No disponible'}`},err=>{document.getElementById('gpsStatus').textContent='No se pudo obtener GPS: '+err.message;gpsWatch=null},{enableHighAccuracy:true,maximumAge:1000,timeout:15000})};
+document.getElementById('gpsStop').onclick=()=>{if(gpsWatch!==null)navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null;if(gpsStartTime){let mins=Math.max(1,Math.round((Date.now()-gpsStartTime)/60000));db.trainings.unshift({id:uid(),type:'Condición física · GPS',date:today(),duration:mins,intensity:'Media',notes:`Recorrido ${ (gpsMeters/1000).toFixed(2)} km`});save();toast('Recorrido guardado en entrenamientos.')}gpsStartTime=0;document.getElementById('gpsStatus').textContent='GPS detenido.'};
+document.getElementById('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='court-elite-respaldo-'+today()+'.json';a.click();URL.revokeObjectURL(a.href);toast('Respaldo descargado.')};
+document.getElementById('exportCsv').onclick=()=>{
+ const cols=[['date','Fecha'],['opponent','Rival'],['team','Equipo'],['competition','Competición'],['points','Puntos'],['oppScore','Puntos rival'],['rebounds','Rebotes'],['assists','Asistencias'],['steals','Robos'],['blocks','Tapones'],['turnovers','Pérdidas'],['fgm','TC anotados'],['fga','TC intentados'],['tpm','Triples anotados'],['tpa','Triples intentados'],['ftm','TL anotados'],['fta','TL intentados']];
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const rows=[cols.map(c=>q(c[1])).join(';'),...db.matches.map(m=>cols.map(c=>q(m[c[0]])).join(';'))];
+ const blob=new Blob(['\\uFEFF'+rows.join('\\r\\n')],{type:'text/csv;charset=utf-8;'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='court-elite-estadisticas-'+today()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ toast('Estadísticas CSV exportadas.');
+};
+
+let importCandidate=null;document.getElementById('importFile').onchange=e=>{let file=e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);importCandidate=normalizeData(x);toast('Respaldo válido. Revisa antes de importar.')}catch(err){importCandidate=null;toast('Archivo JSON no válido o incompleto.')}};r.readAsText(file)};
+document.getElementById('importData').onclick=()=>{if(!importCandidate){toast('Selecciona un respaldo válido primero.');return}if(confirm('La importación reemplazará los datos actuales. Se conservará una copia local anterior cuando sea posible. ¿Continuar?')){const incoming=normalizeData(importCandidate);db=incoming;if(save())toast('Respaldo importado correctamente.')}};
+document.getElementById('clearAll').onclick=()=>{if(confirm('Esto borrará permanentemente todos los datos locales de COURT ELITE. ¿Estás seguro?')){db=JSON.parse(JSON.stringify(blank));save();toast('Datos borrados.')}};
+document.querySelectorAll('form input[type=date]').forEach(i=>{if(!i.value)i.value=today()});
+let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').hidden=false});
+window.addEventListener('appinstalled',()=>{document.getElementById('installBtn').hidden=true;toast('COURT ELITE quedó instalada en tu dispositivo.')});document.getElementById('installBtn').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById('installBtn').hidden=true}};
+window.addEventListener('resize',()=>{if(document.getElementById('dashboard').classList.contains('active'))drawChart()});
+try{renderAll()}catch(startupError){console.error('COURT ELITE startup render error:',startupError);const splash=document.getElementById('splash');if(splash)splash.classList.add('hide')}showClock();updateScore();
+document.getElementById('eventForm').elements.date.value=today();
+function startExperience(){setTimeout(()=>{document.getElementById('splash').classList.add('hide');if(!db.onboarded)document.getElementById('welcome').classList.add('show')},1350)}
+document.getElementById('welcomeForm').addEventListener('submit',e=>{e.preventDefault();let f=e.target;db.profile.name=val(f,'name');db.settings.role=val(f,'role');db.settings.focus=val(f,'focus');db.onboarded=true;save();document.getElementById('welcome').classList.remove('show');toast('¡Bienvenido a COURT ELITE!')});
+startExperience();
+
+
+
+/* ===== COURT ELITE 7.1 · Partido arcade 3v3 jugable ===== */
+(()=>{
+ const canvas=document.getElementById('arcadeCanvas'); if(!canvas)return;
+ const ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
+ const W=900,H=560, keys=new Set();
+ const state={ready:false,running:false,paused:false,raf:0,last:0,time:90,home:0,away:0,period:1,player:null,team:[],rivals:[],ball:null,owner:'user',shots:0,made:0,steals:0,assists:0,streak:0,best:Number(localStorage.getItem('courtEliteMatchBest')||0),particles:[],shot:null,stealCooldown:0,passCooldown:0,enemyCooldown:4,gameOver:false,joystick:{x:0,y:0},lastResult:''};
+ const controls={up:false,down:false,left:false,right:false};
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(320,Math.round(r.width*d));canvas.height=Math.max(220,Math.round(r.width*(H/W)*d));canvas.style.height=(canvas.height/d)+'px';ctx.setTransform(d,0,0,d,0,0);draw()}
+ function dims(){const r=canvas.getBoundingClientRect();return {w:r.width,h:r.height}}
+ function makeGuy(x,y,team,n){return {x,y,vx:0,vy:0,team,n,r:team==='home'?17:18,stun:0,hasBall:false}}
+ function resetPositions(){state.player=makeGuy(245,280,'home',0);state.team=[makeGuy(365,180,'home',1),makeGuy(365,380,'home',2)];state.rivals=[makeGuy(640,180,'away',0),makeGuy(650,280,'away',1),makeGuy(640,380,'away',2)];state.ball={x:state.player.x+18,y:state.player.y,r:9,vx:0,vy:0};state.owner='user';state.player.hasBall=true;state.team.forEach(p=>p.hasBall=false);state.rivals.forEach(p=>p.hasBall=false);state.shot=null;state.stealCooldown=0;state.passCooldown=0;state.enemyCooldown=4}
+ function syncHud(){const total=state.home+' - '+state.away;$('arcadeScore').textContent=total;$('arcadeTime').textContent=Math.ceil(state.time);$('arcadeStreak').textContent=['user','mate'].includes(state.owner)?'TU BALÓN':state.owner==='away'?'RIVAL':'BALÓN SUELTO';$('arcadeBest').textContent=state.best;$('arcadeBestSide').textContent=state.best+' pts';const label=document.getElementById('arcadeScore')?.previousElementSibling;if(label)label.textContent='MARCADOR';const timeLabel=$('arcadeTime')?.previousElementSibling;if(timeLabel)timeLabel.textContent='RELOJ';const streakLabel=$('arcadeStreak')?.previousElementSibling;if(streakLabel)streakLabel.textContent='POSESIÓN';const bestLabel=$('arcadeBest')?.previousElementSibling;if(bestLabel)bestLabel.textContent='RÉCORD'}
+ function rounded(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
+ function drawCourt(){
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#111b2a');g.addColorStop(.55,'#26394a');g.addColorStop(1,'#0b111b');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  // stands and crowd
+  ctx.fillStyle='#090e16';ctx.fillRect(0,0,W,94);ctx.fillRect(0,466,W,94);
+  for(let i=0;i<100;i++){let x=(i*83)%W,y=i%2?28:66;ctx.fillStyle=['#3b4856','#5b3e35','#344f54','#6a583d'][i%4];ctx.beginPath();ctx.arc(x,y,4+(i%3),0,Math.PI*2);ctx.fill()}
+  // court wood
+  const wood=ctx.createLinearGradient(0,105,0,455);wood.addColorStop(0,'#b87543');wood.addColorStop(.5,'#d18a50');wood.addColorStop(1,'#9b5c35');rounded(34,105,832,350,12,wood,'#f5d4ad');
+  ctx.save();ctx.beginPath();ctx.roundRect(34,105,832,350,12);ctx.clip();for(let i=0;i<18;i++){ctx.strokeStyle=i%2?'#683a2515':'#fff0d012';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(34+i*49,105);ctx.lineTo(34+i*49,455);ctx.stroke()}ctx.restore();
+  ctx.strokeStyle='#ffe2c0';ctx.lineWidth=3;ctx.strokeRect(34,105,832,350);ctx.beginPath();ctx.moveTo(450,105);ctx.lineTo(450,455);ctx.stroke();ctx.beginPath();ctx.arc(450,280,62,0,Math.PI*2);ctx.stroke();
+  // key areas and 3pt arcs
+  ctx.strokeRect(34,195,145,170);ctx.strokeRect(721,195,145,170);ctx.beginPath();ctx.arc(179,280,82,-Math.PI/2,Math.PI/2);ctx.stroke();ctx.beginPath();ctx.arc(721,280,82,Math.PI/2,Math.PI*1.5);ctx.stroke();
+  // hoops
+  [[52,280,1],[848,280,-1]].forEach(([x,y,dir])=>{ctx.fillStyle='#e8edf2';ctx.fillRect(x-5,y-38,10,76);ctx.strokeStyle='#ff7b35';ctx.lineWidth=6;ctx.beginPath();ctx.ellipse(x+dir*14,y,17,7,0,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='#fff2e4';ctx.lineWidth=1.4;for(let k=-2;k<=2;k++){ctx.beginPath();ctx.moveTo(x+dir*1+k*5,y+5);ctx.lineTo(x+dir*14+k*4,y+29);ctx.stroke()}});
+  ctx.fillStyle='#ffffffa8';ctx.font='800 13px system-ui';ctx.fillText('COURT ELITE ARENA',52,87);ctx.textAlign='right';ctx.fillText('3 VS 3',850,87);ctx.textAlign='left';
+ }
+ function drawGuy(p,isUser=false){ctx.save();ctx.translate(p.x,p.y);ctx.fillStyle='#0008';ctx.beginPath();ctx.ellipse(0,15,17,7,0,0,Math.PI*2);ctx.fill();
+  const shirt=p.team==='home'?'#ff873f':'#243f74',trim=p.team==='home'?'#ffe0bd':'#a9c6ff';ctx.fillStyle=shirt;ctx.beginPath();ctx.roundRect(-12,-13,24,28,7);ctx.fill();ctx.strokeStyle=trim;ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#e8b58d';ctx.beginPath();ctx.arc(0,-22,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#171b23';ctx.beginPath();ctx.arc(0,-26,9,Math.PI,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText(String(p.n+1),0,5);
+  if(isUser){ctx.strokeStyle='#ffe16b';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,23,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#ffe16b';ctx.font='bold 10px system-ui';ctx.fillText('TÚ',0,-39)}
+  ctx.restore();
+ }
+ function draw(){const {w,h}=dims();if(!w||!h)return;ctx.save();ctx.scale(w/W,h/H);drawCourt();
+  // subtle movement trail
+  if(state.shot){ctx.strokeStyle='#ffd68a88';ctx.setLineDash([7,8]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(state.shot.x0,state.shot.y0);ctx.lineTo(state.shot.x,state.shot.y);ctx.stroke();ctx.setLineDash([])}
+  state.team.forEach(p=>drawGuy(p));state.rivals.forEach(p=>drawGuy(p));drawGuy(state.player,true);
+  if(state.ball){ctx.fillStyle='#f47c32';ctx.beginPath();ctx.arc(state.ball.x,state.ball.y,10,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#542b18';ctx.lineWidth=2;ctx.beginPath();ctx.arc(state.ball.x,state.ball.y,7,-1.2,1.2);ctx.moveTo(state.ball.x-9,state.ball.y);ctx.lineTo(state.ball.x+9,state.ball.y);ctx.stroke()}
+  state.particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;ctx.font='900 21px system-ui';ctx.textAlign='center';ctx.fillText(p.text,p.x,p.y);ctx.globalAlpha=1});
+  // scoreboard overlay
+  rounded(340,12,220,55,12,'#080d16dd','#ffffff22');ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='900 22px system-ui';ctx.fillText(state.home+'  :  '+state.away,450,37);ctx.fillStyle='#ffc18f';ctx.font='bold 10px system-ui';ctx.fillText('LOCAL                 VISITANTE',450,56);
+  if(state.owner==='user'){ctx.fillStyle='#fff';ctx.font='bold 12px system-ui';ctx.textAlign='left';ctx.fillText('ATACA →',65,132)}else{ctx.fillText('← DEFENSA',730,132)}ctx.restore();
+ }
+ function pop(text,color='#ffe1ae',x=450,y=270){state.particles.push({text,color,x,y,life:1.3})}
+ function nearest(list,p){return list.reduce((a,b)=>Math.hypot(b.x-p.x,b.y-p.y)<Math.hypot(a.x-p.x,a.y-p.y)?b:a,list[0])}
+ function moveToward(p,x,y,speed,dt){const dx=x-p.x,dy=y-p.y,d=Math.hypot(dx,dy)||1;p.x+=dx/d*speed*dt;p.y+=dy/d*speed*dt;p.x=clamp(p.x,65,835);p.y=clamp(p.y,135,425)}
+ function setBallToOwner(){let p=state.owner==='user'?state.player:state.owner==='mate'?(state.team.find(x=>x.hasBall)||nearest(state.team,state.player)):nearest(state.rivals,state.player);state.ball.x=p.x+13;state.ball.y=p.y-5}
+ function givePossession(owner){state.owner=owner;state.player.hasBall=owner==='user';state.team.forEach(p=>p.hasBall=owner==='mate'&&p===(state.team.find(x=>x.hasBall)||nearest(state.team,state.player)));state.rivals.forEach(p=>p.hasBall=owner==='away');setBallToOwner()}
+ function score(side,points){if(side==='home'){state.home+=points;state.streak++;pop(points===3?'¡TRIPLE! +3':'¡CANASTA! +2','#b9ffd7',450,220)}else{state.away+=points;state.streak=0;pop('CANASTA RIVAL','#ffb6a7',450,220)}givePossession(side==='home'?'away':'user');}
+ function shoot(){if(!state.running||state.shot||!['user','mate'].includes(state.owner))return;state.shots++;const p=state.owner==='user'?state.player:(state.team.find(x=>x.hasBall)||nearest(state.team,state.player)),dist=Math.hypot(850-p.x,280-p.y),def=state.rivals.reduce((m,r)=>Math.min(m,Math.hypot(r.x-p.x,r.y-p.y)),999);let chance=clamp((state.owner==='mate'?.66:.79)-(dist-150)/1000-(def<60?.18:0),.18,.83);let made=Math.random()<chance;let points=dist>255?3:2;state.shot={x0:p.x+12,y0:p.y-12,x:p.x+12,y:p.y-12,t:0,made,points};state.owner='shot';state.player.hasBall=false;pop(state.owner==='mate'?'TIRO DEL COMPAÑERO':'LANZAMIENTO', '#ffe0a0',p.x,p.y-45);}
+ function pass(){if(!state.running||state.owner!=='user'||state.passCooldown>0)return;const mate=nearest(state.team,state.player);state.passCooldown=.7;state.assists++;state.ball={x:state.player.x,y:state.player.y-8,r:8,vx:(mate.x-state.player.x)*.12,vy:(mate.y-state.player.y)*.12};state.shot={passTo:mate,t:0,x0:state.ball.x,y0:state.ball.y,x:mate.x,y:mate.y};state.owner='pass';}
+ function steal(){if(!state.running||state.stealCooldown>0)return;state.stealCooldown=1.2;const enemy=nearest(state.rivals,state.player),d=Math.hypot(enemy.x-state.player.x,enemy.y-state.player.y);if(state.owner==='away'&&d<54&&Math.random()<.72){givePossession('user');state.steals++;pop('¡ROBO!','#a9eaff',state.player.x,state.player.y-40)}else if(state.owner==='away'){pop('ACÉRCATE MÁS','#ffd59b',state.player.x,state.player.y-40)}else{pop('PRESIONA AL RIVAL','#ffd59b',state.player.x,state.player.y-40)}}
+ function update(dt){state.time-=dt;state.stealCooldown=Math.max(0,state.stealCooldown-dt);state.passCooldown=Math.max(0,state.passCooldown-dt);
+  const speed=235,dx=(keys.has('ArrowRight')||keys.has('d')||controls.right?1:0)-(keys.has('ArrowLeft')||keys.has('a')||controls.left?1:0),dy=(keys.has('ArrowDown')||keys.has('s')||controls.down?1:0)-(keys.has('ArrowUp')||keys.has('w')||controls.up?1:0),len=Math.hypot(dx,dy)||1;
+  state.player.x=clamp(state.player.x+dx/len*speed*dt,70,820);state.player.y=clamp(state.player.y+dy/len*speed*dt,135,425);
+  // teammates create spacing and cut toward the basket
+  state.team.forEach((p,i)=>{const tx=state.owner==='user'?Math.max(300,state.player.x+125):360+i*30,ty=i===0?190:370;moveToward(p,tx,ty,90,dt)});
+  // defenders pressure the ball carrier and protect the paint
+  state.rivals.forEach((r,i)=>{let target=state.owner==='away'?(i===1?{x:92,y:280}:{x:245,y:i===0?205:355}):(i===1?{x:state.player.x+45,y:state.player.y}:{x:state.player.x+140,y:i===0?205:355});moveToward(r,target.x,target.y,100+(i===1?20:0),dt)});
+  if(state.owner==='user'){state.ball.x=state.player.x+14;state.ball.y=state.player.y-10}
+  if(state.owner==='away'){
+   const carrier=nearest(state.rivals,state.player);state.ball.x=carrier.x-13;state.ball.y=carrier.y-8;state.enemyCooldown-=dt;
+   if(state.enemyCooldown<=0){state.enemyCooldown=5+Math.random()*3;const dist=Math.hypot(52-carrier.x,280-carrier.y);if(dist<500){const chance=clamp(.55-(dist/1500),.22,.5);if(Math.random()<chance){state.away+=dist>270?3:2;pop('EL RIVAL ANOTA','#ffb6a7',450,220);givePossession('user')}else{state.owner='loose';state.ball.vx=-120;state.ball.vy=(Math.random()-.5)*100;pop('REBOTE DISPONIBLE','#ffe0a0')}}}
+  }
+  if(state.owner==='pass'&&state.shot){state.shot.t+=dt;let q=state.shot.t/.22;state.ball.x=state.shot.x0+(state.shot.x-state.shot.x0)*Math.min(1,q);state.ball.y=state.shot.y0+(state.shot.y-state.shot.y0)*Math.min(1,q);if(q>=1){const receiver=state.shot.passTo;state.owner='mate';state.player.hasBall=false;state.team.forEach(p=>p.hasBall=p===receiver);state.rivals.forEach(p=>p.hasBall=false);state.ball.x=receiver.x+10;state.ball.y=receiver.y-8;state.shot=null;pop('¡BUEN PASE!','#b9ffd7',state.ball.x,state.ball.y-30)}}
+  if(state.owner==='mate'){const mate=state.team.find(p=>p.hasBall)||nearest(state.team,state.player);state.ball.x=mate.x+10;state.ball.y=mate.y-8;if(keys.has(' ')||keys.has('j')){const dist=Math.hypot(850-mate.x,280-mate.y);state.shots++;const made=Math.random()<clamp(.62-(dist-150)/900,.2,.75);if(made){state.home+=dist>255?3:2;state.made++;pop('ASISTENCIA + CANASTA','#b9ffd7',mate.x,mate.y-40)}else pop('TIRO FALLADO','#ffd0a8',mate.x,mate.y-40);givePossession('away')}}
+  if(state.owner==='loose'){state.ball.x+=state.ball.vx*dt;state.ball.y+=state.ball.vy*dt;state.ball.vx*=.98;state.ball.vy*=.98;if(Math.hypot(state.ball.x-state.player.x,state.ball.y-state.player.y)<28)givePossession('user');else{const near=nearest(state.rivals,state.ball);if(Math.hypot(near.x-state.ball.x,near.y-state.ball.y)<24)givePossession('away')}}
+  if(state.shot&&state.owner==='shot'){let s=state.shot;s.t+=dt;let q=clamp(s.t/.72,0,1);s.x=s.x0+(850-s.x0)*q;s.y=s.y0+(280-s.y0)*q-Math.sin(q*Math.PI)*150;state.ball.x=s.x;state.ball.y=s.y;if(q>=1){if(s.made){state.home+=s.points;state.made++;pop(s.points===3?'¡TRIPLE! +3':'¡CANASTA! +2','#b9ffd7',820,240);givePossession('away')}else{state.streak=0;pop('¡REBOTE!','#ffd0a8',820,240);state.owner='loose';state.ball.vx=-70;state.ball.vy=(Math.random()-.5)*90}state.shot=null}}
+  state.particles.forEach(p=>{p.y-=24*dt;p.life-=dt});state.particles=state.particles.filter(p=>p.life>0);
+  if(state.time<=0){state.time=0;finish()}
+ }
+ function finish(){state.running=false;state.gameOver=true;cancelAnimationFrame(state.raf);const margin=state.home-state.away;if(state.home>state.best){state.best=state.home;localStorage.setItem('courtEliteMatchBest',String(state.best))}const won=margin>0;const title=won?'¡VICTORIA!':margin===0?'¡EMPATE!':'FIN DEL PARTIDO';$('arcadeOverlayTitle').textContent=title;$('arcadeOverlayText').textContent=`Marcador ${state.home} - ${state.away}. ${state.made} canastas en ${state.shots} tiros · ${state.steals} robos. ${won?'Ganaste el encuentro.': 'Vuelve a la cancha para mejorar tu resultado.'}`;$('arcadeStart').textContent='JUGAR OTRA VEZ';$('arcadeOverlay').classList.remove('hidden');$('arcadePause').disabled=true;syncHud();
+  // Persist only the completed arcade result, keeping all legacy records intact.
+  if(!db.matches.some(m=>m.arcadeId===state.matchId)){db.matches.unshift({id:uid(),arcadeId:state.matchId,opponent:'Rival COURT ELITE',date:today(),team:db.profile.name||'Mi equipo',competition:'Arcade 3v3',points:state.home,oppScore:state.away,rebounds:0,assists:state.assists,steals:state.steals,blocks:0,turnovers:0,fgm:state.made,fga:state.shots,tpm:0,tpa:0,ftm:0,fta:0});save()}
+ }
+ function tick(ts){if(!state.running)return;let dt=Math.min(.04,(ts-state.last)/1000||.016);state.last=ts;update(dt);syncHud();draw();if(state.running)state.raf=requestAnimationFrame(tick)}
+ function start(){cancelAnimationFrame(state.raf);state.home=0;state.away=0;state.time=Number($('arcadeMode').value||90);state.shots=0;state.made=0;state.steals=0;state.assists=0;state.streak=0;state.particles=[];state.gameOver=false;state.matchId=uid();resetPositions();state.running=true;state.paused=false;state.last=performance.now();$('arcadeOverlay').classList.add('hidden');$('arcadePause').disabled=false;$('arcadePause').textContent='Ⅱ Pausar';syncHud();state.raf=requestAnimationFrame(tick)}
+ function pause(){if(!state.running)return;state.running=false;state.paused=true;cancelAnimationFrame(state.raf);$('arcadeOverlayTitle').textContent='Partido pausado';$('arcadeOverlayText').textContent='Tu partido está detenido. Continúa cuando estés listo.';$('arcadeStart').textContent='CONTINUAR';$('arcadeOverlay').classList.remove('hidden');$('arcadePause').disabled=true}
+ function action(name){if(name==='shoot')shoot();if(name==='pass')pass();if(name==='steal')steal()}
+ $('arcadeStart').addEventListener('click',()=>state.paused&&!state.gameOver?(state.running=true,state.paused=false,state.last=performance.now(),$('arcadeOverlay').classList.add('hidden'),$('arcadePause').disabled=false,state.raf=requestAnimationFrame(tick)):start());
+ $('arcadePause').addEventListener('click',pause);
+ $('arcadeShoot').addEventListener('click',()=>action('shoot'));
+ document.getElementById('arcadePass')?.addEventListener('click',()=>action('pass'));
+ document.getElementById('arcadeSteal')?.addEventListener('click',()=>action('steal'));
+ document.querySelectorAll('[data-move]').forEach(b=>{const dir=b.dataset.move;const on=e=>{e.preventDefault();controls[dir]=true;try{b.setPointerCapture(e.pointerId)}catch(_){}};const off=e=>{e.preventDefault();controls[dir]=false};b.addEventListener('pointerdown',on);['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,off));window.addEventListener('blur',()=>controls[dir]=false)});
+ window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys.add(e.key);if(e.repeat)return;if(e.key===' '||e.key.toLowerCase()==='j')action('shoot');if(e.key.toLowerCase()==='k')action('pass');if(e.key.toLowerCase()==='e')action('steal')});window.addEventListener('keyup',e=>keys.delete(e.key));
+ function init(){if(state.ready){resize();return}state.ready=true;resize();resetPositions();syncHud();if('ResizeObserver'in window)new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize)}window.initArcade=init;
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&state.running)pause()});
+})();
+
+/* 5.0 reliability, connectivity and keyboard quality-of-life */
+function updateConnection(){
+ const el=document.getElementById('connectionStatus');if(!el)return;
+ const online=navigator.onLine;
+ el.classList.toggle('offline',!online);
+ el.querySelector('span').textContent=online?'En línea':'Sin conexión';
+}
+window.addEventListener('online',updateConnection);
+window.addEventListener('offline',updateConnection);
+updateConnection();
+
+window.addEventListener('storage',e=>{
+ if(e.key===KEY && e.newValue){
+  try{
+   const incoming=JSON.parse(e.newValue);
+   if(incoming && typeof incoming==='object'){
+    db={...blank,...incoming};
+    for(const k of ['trainings','matches','shots','teams','goals','events','plays','wellness','records','tournaments','courts','posts','challenges'])if(!Array.isArray(db[k]))db[k]=[];
+    db.profile=db.profile&&typeof db.profile==='object'?db.profile:{};
+    db.settings=db.settings&&typeof db.settings==='object'?db.settings:{};
+    renderAll();
+    if(document.getElementById('profile').classList.contains('active'))renderProfile();
+    toast('Datos actualizados desde otra pestaña.');
+   }
+  }catch(_){}
+ }
+});
+
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='k'){
+  e.preventDefault();navTo('dashboard');
+  const target=document.querySelector('#dashboard [data-go="training"]');
+  if(target)target.focus();
+ }
+ if(e.key==='Escape'){
+  const w=document.getElementById('welcome');
+  if(w?.classList.contains('show') && db.onboarded)w.classList.remove('show');
+ }
+});
+
+// Validate score inputs so impossible shooting totals are not stored.
+const matchFormEl=document.getElementById('matchForm');
+matchFormEl.addEventListener('input',e=>{
+ if(!['fgm','fga','tpm','tpa','ftm','fta'].includes(e.target.name))return;
+ const pairs=[['fgm','fga'],['tpm','tpa'],['ftm','fta']];
+ for(const [made,attempted] of pairs){
+  const a=Number(matchFormEl.elements[made].value||0),b=Number(matchFormEl.elements[attempted].value||0);
+  matchFormEl.elements[made].setCustomValidity(a>b?'Los aciertos no pueden superar los intentos.':'');
+ }
+});
+
+// The chart is redrawn after fonts/layout settle, including when the page first opens.
+if('ResizeObserver' in window){
+ const chartEl=document.getElementById('performanceChart');
+ if(chartEl)new ResizeObserver(()=>{if(document.getElementById('dashboard').classList.contains('active'))drawChart()}).observe(chartEl);
+}
+
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+
+/* ===== COURT ELITE 7.1 · roster, rewards and perspective court ===== */
+function renderRoster(){
+ const list=document.getElementById('rosterList');if(!list)return;
+ const players=db.players||[];document.getElementById('rosterCount').textContent=players.length+' JUGADORES';
+ list.innerHTML=players.length?players.map(p=>`<div class="item"><div><strong>#${esc(p.number??'0')} · ${esc(p.name)}</strong><span class="muted small">${esc(p.position||'Sin posición')} · ${esc(p.team||'Sin equipo')}</span></div><button class="btn danger sm" data-remove-player="${p.id}" aria-label="Eliminar jugador">×</button></div>`).join(''):'<div class="empty">Agrega jugadores para construir tu plantilla.</div>';
+}
+document.getElementById('rosterForm')?.addEventListener('submit',e=>{e.preventDefault();const f=e.target;db.players.unshift({id:uid(),name:val(f,'name'),position:val(f,'position'),number:num(f,'number'),team:val(f,'team'),createdAt:today()});f.reset();save();toast('Jugador añadido a la plantilla.')});
+document.getElementById('rosterList')?.addEventListener('click',e=>{const b=e.target.closest('[data-remove-player]');if(b){db.players=db.players.filter(p=>p.id!==b.dataset.removePlayer);save();toast('Jugador eliminado.')}});
+function rewardTotals(){const xp=(db.trainings||[]).length*35+(db.matches||[]).length*50+(db.shots||[]).length*2+(db.goals||[]).filter(g=>g.done).length*80+(db.plays||[]).length*25+(db.tournaments||[]).reduce((n,t)=>n+(t.games||[]).length*20,0);return xp}
+function renderRewards(){const el=document.getElementById('rewardGrid');if(!el)return;const xp=rewardTotals(),levels=[['ROOKIE',0],['PROSPECT',250],['STARTER',600],['ALL-STAR',1100],['MVP',1800],['LEGEND',2800]];let idx=0;levels.forEach((l,i)=>{if(xp>=l[1])idx=i});const next=levels[Math.min(idx+1,levels.length-1)],prev=levels[idx],pct=idx===levels.length-1?100:Math.max(0,Math.min(100,(xp-prev[1])/(next[1]-prev[1])*100));document.getElementById('rewardXp').textContent=xp+' XP';document.getElementById('rewardProgress').textContent=Math.round(pct)+'%';document.getElementById('rewardBar').style.width=pct+'%';const badges=[['🏀','Primeros pasos',(db.trainings||[]).length>=1],['🎯','Tirador en progreso',(db.shots||[]).length>=25],['🏆','Competidor',(db.matches||[]).length>=5],['🔥','Constancia',(db.trainings||[]).length>=10],['👑','Organizador',(db.tournaments||[]).length>=1],['⭐','Leyenda',xp>=2800]];el.innerHTML=badges.map(b=>`<div class="career-kpi" style="opacity:${b[2]?1:.45}"><b>${b[0]}</b><span>${b[1]} · ${b[2]?'DESBLOQUEADO':'BLOQUEADO'}</span></div>`).join('')}
+function loadOnlineIdentity(){const p=db.settings.onlineIdentity||{};const n=document.getElementById('onlineDisplayName');const r=document.getElementById('onlineRegion');if(n)n.value=p.name||db.profile.name||'';if(r)r.value=p.region||'Nicaragua'}
+document.getElementById('saveOnlineIdentity')?.addEventListener('click',()=>{db.settings.onlineIdentity={name:document.getElementById('onlineDisplayName').value.trim(),region:document.getElementById('onlineRegion').value};save();toast('Identidad competitiva guardada localmente.')});
+let court3dReady=false,court3dAnim=0,court3dBall=null,court3dScore=0,court3dShots=0;
+function initCourt3D(){const c=document.getElementById('court3dCanvas');if(!c||court3dReady)return;court3dReady=true;const ctx=c.getContext('2d');let w=0,h=0;function resize(){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=Math.max(320,r.width);h=Math.max(220,w*.56);c.width=Math.round(w*d);c.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);draw()}function line(a,b,color='#ffffff55',width=2){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}function draw(){if(!w||!h)return;ctx.clearRect(0,0,w,h);let sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#182536');sky.addColorStop(.48,'#222b38');sky.addColorStop(1,'#10151d');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);for(let i=0;i<12;i++){ctx.fillStyle=i%2?'#ffb17c12':'#ffffff0c';ctx.fillRect(i*w/12, h*.12, w/12-2,h*.22)}
+ // Perspective floor trapezoid
+ const A=[w*.12,h*.42],B=[w*.88,h*.42],C=[w*.99,h*.98],D=[w*.01,h*.98];ctx.fillStyle='#a85e32';ctx.beginPath();ctx.moveTo(...A);ctx.lineTo(...B);ctx.lineTo(...C);ctx.lineTo(...D);ctx.closePath();ctx.fill();ctx.strokeStyle='#e9ad7c';ctx.lineWidth=3;ctx.stroke();line(A,D);line(B,C);line([w*.5,h*.42],[w*.5,h*.98]);ctx.beginPath();ctx.ellipse(w*.5,h*.78,w*.15,h*.075,0,0,Math.PI*2);ctx.strokeStyle='#f3d0ae99';ctx.lineWidth=2;ctx.stroke();
+ // Hoop and backboard
+ const hx=w*.5,hy=h*.33;ctx.fillStyle='#e7edf2';ctx.fillRect(hx-3,hy-75,6,72);ctx.fillRect(hx-39,hy-84,78,8);ctx.strokeStyle='#ff8a45';ctx.lineWidth=7;ctx.beginPath();ctx.ellipse(hx,hy,28,8,0,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='#f3f5f7';ctx.lineWidth=1.5;for(let i=-2;i<=2;i++){ctx.beginPath();ctx.moveTo(hx+i*10,hy+6);ctx.lineTo(hx+i*6,hy+36);ctx.stroke()}line([hx-22,hy+6],[hx-13,hy+36]);line([hx+22,hy+6],[hx+13,hy+36]);
+ // Player silhouette
+ const px=w*.5,py=h*.88;ctx.fillStyle='#10141b';ctx.beginPath();ctx.arc(px,py-40,13,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#10141b';ctx.lineWidth=13;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(px,py-26);ctx.lineTo(px,py+15);ctx.moveTo(px,py-18);ctx.lineTo(px+22,py-42);ctx.moveTo(px,py-18);ctx.lineTo(px-20,py-2);ctx.moveTo(px,py+15);ctx.lineTo(px-16,py+37);ctx.moveTo(px,py+15);ctx.lineTo(px+16,py+37);ctx.stroke();
+ if(court3dBall){const b=court3dBall;ctx.fillStyle='#f17b32';ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#512817';ctx.lineWidth=2;ctx.beginPath();ctx.arc(b.x,b.y,b.r*.72,-1,1);ctx.moveTo(b.x-b.r,b.y);ctx.lineTo(b.x+b.r,b.y);ctx.stroke()}
+ ctx.fillStyle='#ffffffaa';ctx.font='700 12px system-ui';ctx.fillText('COURT ELITE · PERSPECTIVE MODE',14,22)}
+ function frame(){if(!court3dBall)return;const b=court3dBall;b.x+=b.vx;b.y+=b.vy;b.vy+=.42;b.r=Math.max(5,b.r*.994);if(b.y<h*.33&&b.y>h*.29&&Math.abs(b.x-w*.5)<22&&!b.scored){b.scored=true;court3dScore+=3;document.getElementById('court3dFeedback').textContent='¡CANASTA! +3 puntos · Buen lanzamiento.';document.getElementById('court3dScore').textContent=court3dScore}if(b.y>h+30){if(!b.scored)document.getElementById('court3dFeedback').textContent='No entró. Ajusta la fuerza y vuelve a intentarlo.';court3dBall=null}draw();court3dAnim=requestAnimationFrame(frame)}
+ document.getElementById('court3dShoot').addEventListener('click',()=>{if(court3dBall)return;court3dShots++;document.getElementById('court3dShots').textContent=court3dShots;court3dBall={x:w*.5,y:h*.84,r:Math.max(8,w*.018),vx:(Math.random()-.5)*2.5,vy:-Math.max(8,h*.075),scored:false};document.getElementById('court3dFeedback').textContent='Balón en el aire…';cancelAnimationFrame(court3dAnim);court3dAnim=requestAnimationFrame(frame)});
+ document.getElementById('court3dReset').addEventListener('click',()=>{court3dBall=null;court3dScore=0;court3dShots=0;document.getElementById('court3dScore').textContent='0';document.getElementById('court3dShots').textContent='0';document.getElementById('court3dFeedback').textContent='Desafío reiniciado.';cancelAnimationFrame(court3dAnim);draw()});if('ResizeObserver'in window)new ResizeObserver(resize).observe(c);else window.addEventListener('resize',resize);resize()}
+
+</script></body></html>
