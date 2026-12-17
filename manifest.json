@@ -1,7 +1,7 @@
 {
-  "name": "COURT ELITE 7.1.2",
+  "name": "COURT ELITE 8.0",
   "short_name": "COURT ELITE",
-  "description": "Plataforma de baloncesto con partido arcade 3 contra 3, carrera, torneos, plantilla, entrenamientos, estadísticas y recompensas.",
+  "description": "Baloncesto arcade 3 contra 3 con jugabilidad cinematográfica, mates y animaciones.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
