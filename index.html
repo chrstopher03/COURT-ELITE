@@ -546,6 +546,7 @@ main{width:100%;max-width:1600px;min-width:0;padding:28px clamp(18px,3vw,46px) 5
 #arcade .action-pad button{min-height:48px;border-radius:11px;font-size:12px;font-weight:900;letter-spacing:.35px}
 #arcade #arcadeShoot{background:linear-gradient(135deg,#ff9c54,#e85d22);border:1px solid #ffc18e;color:#1c120b}
 #arcade #arcadePass{background:linear-gradient(135deg,#314f70,#20364d);border-color:#54799e}
+#arcade #arcadeSwitch{background:#273a31;border:1px solid #4d896c;color:#c5ffdc}
 #arcade #arcadeSteal,#arcade #arcadeBlock,#arcade #arcadeFake,#arcade #arcadeSprint{background:#202b39;border:1px solid #46596e;color:#e8f0fa}
 #arcade .arcade-mobile-hint{margin:12px 2px 0;color:#9eacbb;font-size:12px;line-height:1.6}
 #arcade .arcade-side{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:16px;border:1px solid #344253;border-radius:16px;background:linear-gradient(145deg,#18212c,#111821)}
@@ -787,16 +788,16 @@ main{width:100%;max-width:1600px;min-width:0;padding:28px clamp(18px,3vw,46px) 5
 
 
  <section class="page" id="arcade">
-  <div class="sectionintro"><div><div class="eyebrow">COURT ELITE ARCADE</div><h2 class="sectiontitle">Partido 3 contra 3</h2><p>Entra a la cancha, controla a tu equipo y compite en un partido 3 contra 3.</p></div><span class="badge-stat">🎮 MINI GAME</span></div>
+  <div class="sectionintro"><div><div class="eyebrow">COURT ELITE ARCADE</div><h2 class="sectiontitle">Partido 5 contra 5</h2><p>Entra a la cancha, controla a tu equipo y compite en un partido 5 contra 5.</p></div><span class="badge-stat">🎮 MINI GAME</span></div>
   <div class="arcade-layout">
    <div class="card arcade-main">
     <div class="arcade-hud"><div><span class="muted small">MARCADOR</span><b id="arcadeScore">0 - 0</b></div><div><span class="muted small">RELOJ</span><b id="arcadeTime">90</b></div><div><span class="muted small">POSESIÓN</span><b id="arcadeStreak">TU BALÓN</b></div><div><span class="muted small">RÉCORD</span><b id="arcadeBest">0</b></div></div>
     <div class="arcade-energy" aria-label="Energía del jugador"><span>ENERGÍA</span><div><i id="arcadeEnergyFill"></i></div></div>
-    <div class="game-frame"><canvas id="arcadeCanvas" aria-label="Partido de baloncesto arcade 3 contra 3: controla a tu jugador, pasa, lanza y defiende"></canvas><div class="game-overlay" id="arcadeOverlay"><div class="game-over-card"><div class="game-big-icon">🏀</div><h2 id="arcadeOverlayTitle">¿Listo para jugar?</h2><p id="arcadeOverlayText">Domina el 3 contra 3: rompe la defensa, combina pases y ataca el aro. Acércate a la canasta derecha y pulsa MATE para buscar una clavada.</p><button class="btn" id="arcadeStart">EMPEZAR PARTIDA</button></div></div></div>
+    <div class="game-frame"><canvas id="arcadeCanvas" aria-label="Partido de baloncesto arcade 5 contra 5: controla a tu jugador, pasa, lanza y defiende"></canvas><div class="game-overlay" id="arcadeOverlay"><div class="game-over-card"><div class="game-big-icon">🏀</div><h2 id="arcadeOverlayTitle">¿Listo para jugar?</h2><p id="arcadeOverlayText">Domina el 3 contra 3: rompe la defensa, combina pases y ataca el aro. Acércate a la canasta derecha y pulsa MATE para buscar una clavada.</p><button class="btn" id="arcadeStart">EMPEZAR PARTIDA</button></div></div></div>
     <div class="arcade-mode-row"><label for="arcadeMode">DURACIÓN</label><select id="arcadeMode"><option value="90">Rápido · 90 segundos</option><option value="180">Partido · 3 minutos</option><option value="300">Completo · 5 minutos</option></select><button class="btn secondary sm" id="arcadePause" disabled>Ⅱ Pausar</button></div>
     <div class="match-controls">
       <div class="dpad" aria-label="Controles de movimiento"><button data-move="up" aria-label="Arriba">▲</button><button data-move="left" aria-label="Izquierda">◀</button><button data-move="down" aria-label="Abajo">▼</button><button data-move="right" aria-label="Derecha">▶</button></div>
-      <div class="action-pad"><button class="btn arcade-shoot" id="arcadeShoot">🏀 TIRAR</button><button class="btn secondary" id="arcadePass">↗ PASAR</button><button class="btn secondary" id="arcadeSteal">✋ ROBAR</button><button class="btn secondary" id="arcadeBlock">🖐 BLOQUEAR</button><button class="btn secondary" id="arcadeFake">〰 FINTA</button><button class="btn secondary" id="arcadeDunk">🔥 MATE</button><button class="btn secondary" id="arcadeSprint" data-sprint>⚡ CORRER</button></div>
+      <div class="action-pad"><button class="btn arcade-shoot" id="arcadeShoot">🏀 TIRAR</button><button class="btn secondary" id="arcadePass">↗ PASAR</button><button class="btn secondary" id="arcadeSteal">✋ ROBAR</button><button class="btn secondary" id="arcadeBlock">🖐 BLOQUEAR</button><button class="btn secondary" id="arcadeFake">〰 FINTA</button><button class="btn secondary" id="arcadeDunk">🔥 MATE</button><button class="btn secondary" id="arcadeSwitch">🔄 CAMBIAR</button><button class="btn secondary" id="arcadeSprint" data-sprint>⚡ CORRER</button></div>
      </div>
     <div class="arcade-mobile-hint">PC: WASD o flechas · SHIFT correr · ESPACIO/J tirar · K pasar · E robar · R bloquear · F fintar · G mate. Móvil: mantén pulsadas las flechas o CORRER y usa los botones. SHIFT te da velocidad extra (consume energía). Usa fintas para descolocar defensores, bloqueos para frenar tiros rivales y busca tiros abiertos. Tras recibir un pase, pulsa TIRAR para lanzar con tu compañero.</div>
    </div>
@@ -1038,7 +1039,7 @@ startExperience();
  function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(320,Math.round(r.width*d));canvas.height=Math.max(220,Math.round(r.width*(H/W)*d));canvas.style.height=(canvas.height/d)+'px';ctx.setTransform(d,0,0,d,0,0);draw()}
  function dims(){const r=canvas.getBoundingClientRect();return {w:r.width,h:r.height}}
  function makeGuy(x,y,team,n){return {x,y,vx:0,vy:0,team,n,r:team==='home'?17:18,stun:0,hasBall:false,anim:Math.random()*6,jump:0,emotion:'focus',facing:team==='home'?1:-1,action:'idle',actionT:0,energy:100,skinTone:['#9b6247','#c98b65','#e0aa80'][n%3],hair:['#17191f','#33251f','#17191f'][n%3]}}
- function resetPositions(){state.player=makeGuy(245,280,'home',0);state.team=[makeGuy(365,180,'home',1),makeGuy(365,380,'home',2)];state.rivals=[makeGuy(640,180,'away',0),makeGuy(650,280,'away',1),makeGuy(640,380,'away',2)];state.ball={x:state.player.x+18,y:state.player.y,r:9,vx:0,vy:0};state.owner='user';state.player.hasBall=true;state.team.forEach(p=>p.hasBall=false);state.rivals.forEach(p=>p.hasBall=false);state.shot=null;state.stealCooldown=0;state.passCooldown=0;state.enemyCooldown=4}
+ function resetPositions(){state.player=makeGuy(245,280,'home',0);state.team=[makeGuy(355,155,'home',1),makeGuy(405,235,'home',2),makeGuy(405,325,'home',3),makeGuy(355,405,'home',4)];state.rivals=[makeGuy(640,145,'away',0),makeGuy(680,220,'away',1),makeGuy(650,280,'away',2),makeGuy(680,340,'away',3),makeGuy(640,415,'away',4)];state.ball={x:state.player.x+18,y:state.player.y,r:9,vx:0,vy:0};state.owner='user';state.player.hasBall=true;state.team.forEach(p=>p.hasBall=false);state.player.isControlled=true;state.rivals.forEach(p=>p.hasBall=false);state.shot=null;state.stealCooldown=0;state.passCooldown=0;state.enemyCooldown=4}
  function syncHud(){const total=state.home+' - '+state.away;const energy=$('arcadeEnergyFill');if(energy)energy.style.width=clamp(state.stamina??100,0,100)+'%';$('arcadeScore').textContent=total;$('arcadeTime').textContent=Math.ceil(state.time);$('arcadeStreak').textContent=['user','mate'].includes(state.owner)?'TU BALÓN':state.owner==='away'?'RIVAL':'BALÓN SUELTO';$('arcadeBest').textContent=state.best;$('arcadeBestSide').textContent=state.best+' pts';const label=document.getElementById('arcadeScore')?.previousElementSibling;if(label)label.textContent='MARCADOR';const timeLabel=$('arcadeTime')?.previousElementSibling;if(timeLabel)timeLabel.textContent='RELOJ';const streakLabel=$('arcadeStreak')?.previousElementSibling;if(streakLabel)streakLabel.textContent='POSESIÓN';const bestLabel=$('arcadeBest')?.previousElementSibling;if(bestLabel)bestLabel.textContent='RÉCORD'}
  function rounded(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
  function drawCourt(){
@@ -1054,7 +1055,7 @@ startExperience();
   ctx.strokeRect(34,195,145,170);ctx.strokeRect(721,195,145,170);ctx.beginPath();ctx.arc(179,280,82,-Math.PI/2,Math.PI/2);ctx.stroke();ctx.beginPath();ctx.arc(721,280,82,Math.PI/2,Math.PI*1.5);ctx.stroke();
   // hoops
   [[52,280,1],[848,280,-1]].forEach(([x,y,dir])=>{ctx.fillStyle='#e8edf2';ctx.fillRect(x-5,y-38,10,76);ctx.strokeStyle='#ff7b35';ctx.lineWidth=6;ctx.beginPath();ctx.ellipse(x+dir*14,y,17,7,0,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='#fff2e4';ctx.lineWidth=1.4;for(let k=-2;k<=2;k++){ctx.beginPath();ctx.moveTo(x+dir*1+k*5,y+5);ctx.lineTo(x+dir*14+k*4,y+29);ctx.stroke()}});
-  ctx.fillStyle='#ffffffa8';ctx.font='800 13px system-ui';ctx.fillText('COURT ELITE ARENA',52,87);ctx.textAlign='right';ctx.fillText('3 VS 3',850,87);ctx.textAlign='left';
+  ctx.fillStyle='#ffffffa8';ctx.font='800 13px system-ui';ctx.fillText('COURT ELITE ARENA',52,87);ctx.textAlign='right';ctx.fillText('5 VS 5',850,87);ctx.textAlign='left';
  }
  function drawGuy(p,isUser=false){
   ctx.save();ctx.translate(p.x,p.y);
@@ -1175,14 +1176,14 @@ startExperience();
   }else pop(d<105?'¡MANOS ARRIBA!':'ACÉRCATE PARA BLOQUEAR','#b7e2ff',state.player.x,state.player.y-42);
  }
  function update(dt){state.gameClock+=dt;state.time-=dt;state.stealCooldown=Math.max(0,state.stealCooldown-dt);state.passCooldown=Math.max(0,state.passCooldown-dt);state.fakeCooldown=Math.max(0,state.fakeCooldown-dt);state.blockCooldown=Math.max(0,state.blockCooldown-dt);state.blockFlash=Math.max(0,state.blockFlash-dt);state.dunkCooldown=Math.max(0,state.dunkCooldown-dt);state.netFlash=Math.max(0,state.netFlash-dt);state.cameraShake=Math.max(0,state.cameraShake-dt);state.scoreFlash=Math.max(0,state.scoreFlash-dt);state.arenaPulse+=dt;[state.player,...state.team,...state.rivals].forEach(p=>{p.jump=Math.max(0,(p.jump||0)-dt*2.7);p.actionT=(p.actionT||0)+dt;if(p.action==='celebrate'&&p.actionT>1.1){p.action='idle';p.actionT=0}});
-  const sprint=(keys.has('Shift')||controls.sprint)&&state.stamina>0;state.stamina=clamp((state.stamina??100)+(sprint?-30:18)*dt,0,100);const speed=sprint?315:235,dx=(keys.has('ArrowRight')||keys.has('d')||controls.right?1:0)-(keys.has('ArrowLeft')||keys.has('a')||controls.left?1:0),dy=(keys.has('ArrowDown')||keys.has('s')||controls.down?1:0)-(keys.has('ArrowUp')||keys.has('w')||controls.up?1:0),len=Math.hypot(dx,dy)||1;
+  const sprint=(keys.has('Shift')||controls.sprint)&&state.stamina>0;state.stamina=clamp((state.stamina??100)+(sprint?-30:18)*dt,0,100);const speed=sprint?330:245,dx=(keys.has('ArrowRight')||keys.has('d')||controls.right?1:0)-(keys.has('ArrowLeft')||keys.has('a')||controls.left?1:0),dy=(keys.has('ArrowDown')||keys.has('s')||controls.down?1:0)-(keys.has('ArrowUp')||keys.has('w')||controls.up?1:0),len=Math.hypot(dx,dy)||1;
   state.player.vx=dx?dx/len*speed:0;state.player.vy=dy?dy/len*speed:0;if(!['dunk','shoot','celebrate','pass','block'].includes(state.player.action))state.player.action=state.owner==='user'&&state.player.hasBall?'dribble':(dx||dy?'run':'idle');if(dx)state.player.facing=dx>0?1:-1;state.player.x=clamp(state.player.x+dx/len*speed*dt,70,820);state.player.y=clamp(state.player.y+dy/len*speed*dt,135,425);
   // teammates create spacing and cut toward the basket
   state.team.forEach((p,i)=>{
    let tx,ty;
    if(state.owner==='mate'&&p.hasBall){tx=Math.min(805,p.x+105);ty=clamp(280+(i===0?-35:35),150,410)}
    else if(state.owner==='away'){tx=clamp(state.rivals.find(r=>r.hasBall)?.x+115||350,220,520);ty=i===0?205:355}
-   else {tx=clamp(state.player.x+135,260,690);ty=i===0?175:385}
+   else {tx=clamp(state.player.x+115+(i%2)*35,245,720);ty=[145,220,280,340,415][i]}
    moveToward(p,tx,ty,125,dt);if(!['dunk','shoot','celebrate','pass'].includes(p.action))p.action=p.hasBall?'dribble':(Math.hypot(p.vx||0,p.vy||0)>12?'run':'idle');
   });
   // Defenders mark passing lanes, then collapse on the ball carrier.
@@ -1191,7 +1192,7 @@ startExperience();
    let target;
    if(state.owner==='away') target=i===0?{x:250,y:190}:i===1?{x:210,y:280}:{x:250,y:370};
    else target=i===1?{x:carrier.x+28,y:carrier.y}:{x:clamp(carrier.x+105,120,760),y:i===0?205:355};
-   if(r.stun>0){r.stun=Math.max(0,r.stun-dt);r.action='stun'}else{moveToward(r,target.x,target.y,125+(i===1?24:0),dt);r.action=r.hasBall?'dribble':(Math.hypot(r.vx||0,r.vy||0)>12?'run':'defend')}
+   if(r.stun>0){r.stun=Math.max(0,r.stun-dt);r.action='stun'}else{moveToward(r,target.x,target.y,158+(i===2?30:0),dt);r.action=r.hasBall?'dribble':(Math.hypot(r.vx||0,r.vy||0)>12?'run':'defend')}
   });
   // Prevent players from stacking on the same spot.
   const bodies=[state.player,...state.team,...state.rivals];
@@ -1207,10 +1208,10 @@ startExperience();
    moveToward(carrier,Math.max(105,carrier.x-85),clamp(280+(280-carrier.y)*.18,175,385),112,dt);
    state.enemyCooldown-=dt;
    if(state.enemyCooldown<=0){
-    state.enemyCooldown=3.2+Math.random()*1.8;
+    state.enemyCooldown=2.25+Math.random()*1.15;
     const dist=Math.hypot(52-carrier.x,280-carrier.y);
     const pressure=state.player.x<260&&Math.hypot(state.player.x-carrier.x,state.player.y-carrier.y)<90;
-    const chance=clamp(.57-dist/1450-(pressure?.16:0),.16,.58);
+    const chance=clamp(.69-dist/1650-(pressure?.22:0),.24,.72);
     if(Math.random()<chance){
      state.away+=dist>270?3:2;state.streak=0;
      pop('EL RIVAL ANOTA','#ffb6a7',450,220);givePossession('user');
@@ -1234,6 +1235,15 @@ startExperience();
  function tick(ts){if(!state.running)return;let dt=Math.min(.04,(ts-state.last)/1000||.016);state.last=ts;update(dt);syncHud();draw();if(state.running)state.raf=requestAnimationFrame(tick)}
  function start(){cancelAnimationFrame(state.raf);state.home=0;state.away=0;state.time=Number($('arcadeMode').value||90);state.shots=0;state.made=0;state.steals=0;state.assists=0;state.streak=0;state.stamina=100;state.particles=[];state.gameClock=0;state.fakeCooldown=0;state.blockCooldown=0;state.blockFlash=0;state.scoreFlash=0;state.scorer=null;state.gameOver=false;state.matchId=uid();resetPositions();state.running=true;state.paused=false;state.last=performance.now();$('arcadeOverlay').classList.add('hidden');$('arcadePause').disabled=false;$('arcadePause').textContent='Ⅱ Pausar';syncHud();state.raf=requestAnimationFrame(tick)}
  function pause(){if(!state.running)return;state.running=false;state.paused=true;cancelAnimationFrame(state.raf);$('arcadeOverlayTitle').textContent='Partido pausado';$('arcadeOverlayText').textContent='Tu partido está detenido. Continúa cuando estés listo.';$('arcadeStart').textContent='CONTINUAR';$('arcadeOverlay').classList.remove('hidden');$('arcadePause').disabled=true}
+ function switchPlayer(){
+  if(!state.running)return;
+  const current=state.player,candidates=[...state.team];
+  if(!candidates.length)return;
+  const next=candidates.reduce((best,p)=>Math.hypot(p.x-current.x,p.y-current.y)<Math.hypot(best.x-current.x,best.y-current.y)?p:best,candidates[0]);
+  const idx=state.team.indexOf(next);state.team[idx]=current;state.player=next;
+  if(state.owner==='mate'&&next.hasBall){state.owner='user';state.team.forEach(p=>p.hasBall=false);next.hasBall=true;}
+  pop('CAMBIO DE JUGADOR','#ffe0a0',next.x,next.y-40);
+ }
  function action(name){if(name==='shoot')shoot();if(name==='pass')pass();if(name==='steal')steal();if(name==='block')block();if(name==='fake')fake();if(name==='dunk')dunk()}
  $('arcadeStart').addEventListener('click',()=>state.paused&&!state.gameOver?(state.running=true,state.paused=false,state.last=performance.now(),$('arcadeOverlay').classList.add('hidden'),$('arcadePause').disabled=false,state.raf=requestAnimationFrame(tick)):start());
  $('arcadePause').addEventListener('click',pause);
@@ -1241,7 +1251,7 @@ startExperience();
  document.getElementById('arcadePass')?.addEventListener('click',()=>action('pass'));
  document.getElementById('arcadeSteal')?.addEventListener('click',()=>action('steal'));
  document.getElementById('arcadeBlock')?.addEventListener('click',()=>action('block'));
- document.getElementById('arcadeFake')?.addEventListener('click',()=>action('fake'));document.getElementById('arcadeDunk')?.addEventListener('click',()=>action('dunk'));
+ document.getElementById('arcadeFake')?.addEventListener('click',()=>action('fake'));document.getElementById('arcadeSwitch')?.addEventListener('click',switchPlayer);document.getElementById('arcadeDunk')?.addEventListener('click',()=>action('dunk'));
  document.querySelectorAll('[data-move],[data-sprint]').forEach(b=>{const dir=b.dataset.move||'sprint';const on=e=>{e.preventDefault();controls[dir]=true;try{b.setPointerCapture(e.pointerId)}catch(_){}};const off=e=>{e.preventDefault();controls[dir]=false};b.addEventListener('pointerdown',on);['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,off));window.addEventListener('blur',()=>controls[dir]=false)});
  window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys.add(e.key);if(e.repeat)return;if(e.key===' '||e.key.toLowerCase()==='j')action('shoot');if(e.key.toLowerCase()==='k')action('pass');if(e.key.toLowerCase()==='e')action('steal');if(e.key.toLowerCase()==='r')action('block');if(e.key.toLowerCase()==='f')action('fake');if(e.key.toLowerCase()==='g')action('dunk')});window.addEventListener('keyup',e=>keys.delete(e.key));
  function init(){if(state.ready){resize();return}state.ready=true;resize();resetPositions();syncHud();if('ResizeObserver'in window)new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize)}window.initArcade=init;
